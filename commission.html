@@ -69,35 +69,35 @@
 
             <!-- Unified Drawer Links -->
            <nav class="space-y-2">
-    <a href="owner.html" class="flex items-center gap-3 px-4 py-3 rounded-2xl bg-indigo-50 text-indigo-700 font-bold text-xs shadow-sm">
-        <span>🔐</span> Owner Control Panel / 站长主控台
-    </a>
-    <a href="index.html" class="flex items-center gap-3 px-4 py-3 rounded-2xl text-slate-600 hover:bg-slate-50 font-semibold text-xs transition">
-        <span>📋</span> Master Bookings / 预订总表
-    </a>
-    <a href="manifest.html" class="flex items-center gap-3 px-4 py-3 rounded-2xl text-slate-600 hover:bg-slate-50 font-semibold text-xs transition">
-        <span>🚤</span> Daily Manifest / 每日船期清单
-    </a>
-    <a href="schedule.html" class="flex items-center gap-3 px-4 py-3 rounded-2xl text-slate-600 hover:bg-slate-50 font-semibold text-xs transition">
-        <span>📅</span> Master Calendar / 全屏日程表
-    </a>
-    <a href="finance.html" class="flex items-center gap-3 px-4 py-3 rounded-2xl text-slate-600 hover:bg-slate-50 font-semibold text-xs transition">
-        <span>📈</span> Financial Ledger / 财务利润报表
-    </a>
-    <a href="weather.html" class="flex items-center gap-3 px-4 py-3 rounded-2xl text-slate-600 hover:bg-slate-50 font-semibold text-xs transition">
-        <span>⛅</span> Marine Weather / 海洋天气监测
-    </a>
-    <a href="commission.html" class="flex items-center gap-3 px-4 py-3 rounded-2xl text-slate-600 hover:bg-slate-50 font-semibold text-xs transition">
-        <span>💰</span> Assistant Commission / 助理提成
-    </a>
-    <a href="reviews.html" class="flex items-center gap-3 px-4 py-3 rounded-2xl text-slate-600 hover:bg-slate-50 font-semibold text-xs transition">
-        <span>⭐</span> Guest Review Kiosk / 客户评价填写
-    </a>
-</nav>
+                <a href="owner.html" class="flex items-center gap-3 px-4 py-3 rounded-2xl bg-indigo-50 text-indigo-700 font-bold text-xs shadow-sm">
+                    <span>🔐</span> Owner Control Panel / 站长主控台
+                </a>
+                <a href="index.html" class="flex items-center gap-3 px-4 py-3 rounded-2xl text-slate-600 hover:bg-slate-50 font-semibold text-xs transition">
+                    <span>📋</span> Master Bookings / 预订总表
+                </a>
+                <a href="manifest.html" class="flex items-center gap-3 px-4 py-3 rounded-2xl text-slate-600 hover:bg-slate-50 font-semibold text-xs transition">
+                    <span>🚤</span> Daily Manifest / 每日船期清单
+                </a>
+                <a href="schedule.html" class="flex items-center gap-3 px-4 py-3 rounded-2xl text-slate-600 hover:bg-slate-50 font-semibold text-xs transition">
+                    <span>📅</span> Master Calendar / 全屏日程表
+                </a>
+                <a href="finance.html" class="flex items-center gap-3 px-4 py-3 rounded-2xl text-slate-600 hover:bg-slate-50 font-semibold text-xs transition">
+                    <span>📈</span> Financial Ledger / 财务利润报表
+                </a>
+                <a href="weather.html" class="flex items-center gap-3 px-4 py-3 rounded-2xl text-slate-600 hover:bg-slate-50 font-semibold text-xs transition">
+                    <span>⛅</span> Marine Weather / 海洋天气监测
+                </a>
+                <a href="commission.html" class="flex items-center gap-3 px-4 py-3 rounded-2xl bg-amber-50 text-amber-700 font-bold text-xs shadow-sm">
+                    <span>💰</span> Assistant Commission / 助理提成
+                </a>
+                <a href="reviews.html" class="flex items-center gap-3 px-4 py-3 rounded-2xl text-slate-600 hover:bg-slate-50 font-semibold text-xs transition">
+                    <span>⭐</span> Guest Review Kiosk / 客户评价填写
+                </a>
+            </nav>
         </div>
 
         <div class="pt-4 border-t border-slate-100 text-[11px] text-slate-400 text-center">
-            Commission System v3.5
+            Commission System v3.6
         </div>
     </div>
 
@@ -119,7 +119,7 @@
                         Assistant Commission & Analytics Hub
                     </h1>
                     <p class="text-slate-500 text-xs mt-0.5">
-                        助理提成结算（订单总价需满 RM500 且仅限已完成订单）与历史月份提成档案查询
+                        助理提成结算（仅限淘梦岛 Dreamer Island 已完成且满 RM500 订单）与历史月份提成档案查询
                     </p>
                 </div>
             </div>
@@ -197,6 +197,7 @@
                             <tr class="border-b border-slate-200 text-slate-500 uppercase tracking-wider font-bold">
                                 <th class="py-3.5 px-3">活动日期</th>
                                 <th class="py-3.5 px-3">客户姓名 (Client Name)</th>
+                                <th class="py-3.5 px-3">活动地点 (Location)</th>
                                 <th class="py-3.5 px-3">预订项目 (Package Type)</th>
                                 <th class="py-3.5 px-3 text-center">人数 (Pax)</th>
                                 <th class="py-3.5 px-3 text-right">订单总价 (Total Price)</th>
@@ -207,7 +208,7 @@
                             </tr>
                         </thead>
                         <tbody id="commissionTableBody" class="divide-y divide-slate-100">
-                            <tr><td colspan="9" class="py-8 text-center text-slate-400 text-sm">Loading commission ledger... / 正在加载提成台账...</td></tr>
+                            <tr><td colspan="10" class="py-8 text-center text-slate-400 text-sm">Loading commission ledger... / 正在加载提成台账...</td></tr>
                         </tbody>
                     </table>
                 </div>
@@ -262,7 +263,7 @@
                 }
             } catch (err) {
                 console.error("Fetch error:", err);
-                document.getElementById('commissionTableBody').innerHTML = `<tr><td colspan="9" class="py-8 text-center text-rose-500 text-sm">Failed to load live data from Google Sheet.</td></tr>`;
+                document.getElementById('commissionTableBody').innerHTML = `<tr><td colspan="10" class="py-8 text-center text-rose-500 text-sm">Failed to load live data from Google Sheet.</td></tr>`;
             } finally {
                 hideLoading();
             }
@@ -280,7 +281,6 @@
             const sortedMonths = Array.from(monthsSet).sort().reverse();
             const selectEl = document.getElementById('monthFilter');
             
-            // Keep "ALL" option
             selectEl.innerHTML = `<option value="ALL">📅 All Months Combined / 全部历史月份汇总</option>`;
             
             sortedMonths.forEach(m => {
@@ -288,8 +288,15 @@
             });
         }
 
-        function getCommissionDetails(pkg, totalPrice) {
+        function getCommissionDetails(location, pkg, totalPrice) {
+            const loc = (location || '').toLowerCase();
             const p = (pkg || '').toLowerCase();
+
+            // Strictly Dreamer Island (淘梦岛) only
+            const isDreamerIsland = loc.includes('dreamer') || loc.includes('淘梦岛');
+            if (!isDreamerIsland) {
+                return { rate: 0, label: 'RM0.00 (仅限淘梦岛)' };
+            }
             
             if (p.includes('snorkeling') || totalPrice < 500) {
                 return { rate: 0, label: totalPrice < 500 ? 'RM0.00 (< RM500 门槛)' : 'RM0.00 (Snorkeling)' };
@@ -336,7 +343,7 @@
             });
 
             if (validBookings.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="9" class="py-8 text-center text-slate-400 text-sm">No completed bookings found for the selected period. 选定月份暂无已完成的提成记录。</td></tr>`;
+                tbody.innerHTML = `<tr><td colspan="10" class="py-8 text-center text-slate-400 text-sm">No completed bookings found for the selected period. 选定月份暂无已完成的提成记录。</td></tr>`;
                 document.getElementById('commTotalPax').innerText = `0 Pax`;
                 document.getElementById('commTotalUnpaid').innerText = `RM0.00`;
                 document.getElementById('commTotalSettled').innerText = `RM0.00`;
@@ -351,14 +358,14 @@
             const monthlyData = {};
             const packageData = {};
 
-            // Also compute overall monthly data for the trend chart regardless of filter
+            // Compute overall monthly data for the trend chart regardless of filter
             rawBookings.forEach(b => {
                 let actDate = (b["Activity Date"] || '').toString().replace(/^'/, '').trim();
                 let status = (b["Status"] || '').toLowerCase();
                 if ((actDate && actDate < todayStr && !status.includes('cancel')) || status.includes('complet')) {
                     const totalPrice = parseFloat(b["Total Price"] || b["Price"] || 0);
                     const pax = parseInt(b["Pax"]) || 1;
-                    const { rate } = getCommissionDetails(b["Package"], totalPrice);
+                    const { rate } = getCommissionDetails(b["Location"], b["Package"], totalPrice);
                     if (rate > 0 && actDate.length >= 7) {
                         const mKey = actDate.substring(0, 7);
                         monthlyData[mKey] = (monthlyData[mKey] || 0) + (pax * rate);
@@ -370,12 +377,13 @@
                 const rowIndex = b._rowIndex;
                 const cleanActivityDate = (b["Activity Date"] || '').toString().replace(/^'/, '');
                 const name = b["Full Name"] || '';
+                const location = b["Location"] || '-';
                 const pkg = b["Package"] || 'Standard';
                 const pax = parseInt(b["Pax"]) || 1;
                 const status = b["Status"] || '';
                 const totalPrice = parseFloat(b["Total Price"] || b["Price"] || 0);
 
-                const { rate, label } = getCommissionDetails(pkg, totalPrice);
+                const { rate, label } = getCommissionDetails(location, pkg, totalPrice);
                 const commissionEarned = pax * rate;
                 const payoutStatus = localStorage.getItem(`sabah_payout_status_${rowIndex}`) || 'Unpaid';
 
@@ -394,7 +402,7 @@
                 let badgeClass = "bg-sky-50 text-sky-700 border border-sky-200 px-2.5 py-1 rounded-lg font-semibold";
                 let payoutButtonHTML = '';
                 if (rate === 0) {
-                    payoutButtonHTML = `<span class="text-slate-400 text-[11px] italic">Ineligible / 未达标</span>`;
+                    payoutButtonHTML = `<span class="text-slate-400 text-[11px] italic">Ineligible / 无提成</span>`;
                 } else if (payoutStatus === 'Settled') {
                     payoutButtonHTML = `<button onclick="togglePayoutStatus('${rowIndex}')" class="bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-300 px-3 py-1.5 rounded-xl text-xs font-bold transition shadow-sm">🟢 Settled / 已发放</button>`;
                 } else {
@@ -405,6 +413,7 @@
                     <tr class="hover:bg-slate-50/85 transition">
                         <td class="py-3.5 px-3 text-slate-600">${cleanActivityDate}</td>
                         <td class="py-3.5 px-3 font-bold text-slate-900">${name}</td>
+                        <td class="py-3.5 px-3 text-slate-600">${location}</td>
                         <td class="py-3.5 px-3 text-slate-600">${pkg}</td>
                         <td class="py-3.5 px-3 text-center font-bold text-sky-700">${pax}</td>
                         <td class="py-3.5 px-3 text-right font-semibold text-slate-700">RM${totalPrice.toFixed(2)}</td>
@@ -433,7 +442,7 @@
             monthlyChart = new Chart(monthlyCtx, {
                 type: 'bar',
                 data: {
-                    labels: sortedMonths.length ? sortedMonths : ['Nov 2026'],
+                    labels: sortedMonths.length ? sortedMonths : ['Dec 2026'],
                     datasets: [{
                         label: 'Commission (RM)',
                         data: monthlyValues.length ? monthlyValues : [0],
