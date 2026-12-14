@@ -97,7 +97,7 @@
         </div>
 
         <div class="pt-4 border-t border-slate-100 text-[11px] text-slate-400 text-center">
-            Commission System v3.6
+            Commission System v3.7
         </div>
     </div>
 
@@ -188,7 +188,7 @@
                     <h3 class="text-base font-bold text-slate-900 flex items-center gap-2">
                         <span>📋</span> Detailed Commission Ledger / 详细提成台账
                     </h3>
-                    <span class="text-xs text-slate-400">点击发放状态可随时切换【待发放】与【已结算】</span>
+                    <span class="text-xs text-slate-400">确认发放后将标记为【已结算】并从当前列表移除</span>
                 </div>
 
                 <div class="overflow-x-auto">
@@ -309,11 +309,19 @@
             return { rate: 20, label: 'RM20 / pax (Standard)' };
         }
 
-        function togglePayoutStatus(rowIndex) {
-            const storageKey = `sabah_payout_status_${rowIndex}`;
-            const currentStatus = localStorage.getItem(storageKey) || 'Unpaid';
-            const newStatus = currentStatus === 'Unpaid' ? 'Settled' : 'Unpaid';
-            localStorage.setItem(storageKey, newStatus);
+        function confirmAndSettlePayout(rowIndex, clientName, amountFormatted) {
+            const confirmed = confirm(
+                `Confirm Commission Settlement?\n确认发放助理提成？\n\n` +
+                `Client / 客户: ${clientName}\n` +
+                `Amount / 金额: ${amountFormatted}\n\n` +
+                `Once confirmed, this commission will be marked as Settled and removed from the ledger table.\n` +
+                `确认后将标记为【已发放】并从当前台账列表中移除。`
+            );
+
+            if (!confirmed) return;
+
+            localStorage.setItem(`sabah_payout_status_${rowIndex}`, 'Settled');
+            localStorage.setItem(`sabah_payout_removed_${rowIndex}`, 'true');
             renderCommissionDashboard();
         }
 
@@ -354,6 +362,7 @@
             let totalPaxCount = 0;
             let totalUnpaidAmount = 0;
             let totalSettledAmount = 0;
+            let visibleRowCount = 0;
             
             const monthlyData = {};
             const packageData = {};
@@ -386,6 +395,7 @@
                 const { rate, label } = getCommissionDetails(location, pkg, totalPrice);
                 const commissionEarned = pax * rate;
                 const payoutStatus = localStorage.getItem(`sabah_payout_status_${rowIndex}`) || 'Unpaid';
+                const isRemoved = localStorage.getItem(`sabah_payout_removed_${rowIndex}`) === 'true';
 
                 if (rate > 0) {
                     totalPaxCount += pax;
@@ -399,14 +409,22 @@
                     packageData[pkg] = (packageData[pkg] || 0) + commissionEarned;
                 }
 
+                // Skip rows that have been confirmed settled & removed from the table
+                if (isRemoved) {
+                    return;
+                }
+
+                visibleRowCount += 1;
+
+                const safeName = name.replace(/'/g, "\\'");
+                const amountFormatted = `RM${commissionEarned.toFixed(2)}`;
+
                 let badgeClass = "bg-sky-50 text-sky-700 border border-sky-200 px-2.5 py-1 rounded-lg font-semibold";
                 let payoutButtonHTML = '';
                 if (rate === 0) {
                     payoutButtonHTML = `<span class="text-slate-400 text-[11px] italic">Ineligible / 无提成</span>`;
-                } else if (payoutStatus === 'Settled') {
-                    payoutButtonHTML = `<button onclick="togglePayoutStatus('${rowIndex}')" class="bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-300 px-3 py-1.5 rounded-xl text-xs font-bold transition shadow-sm">🟢 Settled / 已发放</button>`;
                 } else {
-                    payoutButtonHTML = `<button onclick="togglePayoutStatus('${rowIndex}')" class="bg-amber-50 hover:bg-amber-100 text-amber-700 border border-amber-300 px-3 py-1.5 rounded-xl text-xs font-bold transition shadow-sm">🔴 Unpaid / 待发放</button>`;
+                    payoutButtonHTML = `<button onclick="confirmAndSettlePayout('${rowIndex}', '${safeName}', '${amountFormatted}')" class="bg-amber-50 hover:bg-amber-100 text-amber-700 border border-amber-300 px-3 py-1.5 rounded-xl text-xs font-bold transition shadow-sm">🔴 Mark Settled / 确认发放</button>`;
                 }
 
                 tbody.innerHTML += `
@@ -419,11 +437,15 @@
                         <td class="py-3.5 px-3 text-right font-semibold text-slate-700">RM${totalPrice.toFixed(2)}</td>
                         <td class="py-3.5 px-3"><span class="${badgeClass}">${status}</span></td>
                         <td class="py-3.5 px-3 text-slate-500">${label}</td>
-                        <td class="py-3.5 px-3 text-right font-bold text-slate-800 text-sm">RM${commissionEarned.toFixed(2)}</td>
+                        <td class="py-3.5 px-3 text-right font-bold text-slate-800 text-sm">${amountFormatted}</td>
                         <td class="py-3.5 px-3 text-center">${payoutButtonHTML}</td>
                     </tr>
                 `;
             });
+
+            if (visibleRowCount === 0) {
+                tbody.innerHTML = `<tr><td colspan="10" class="py-8 text-center text-slate-400 text-sm">All eligible commissions for this period have been settled and removed. 本期达标提成已全部发放并移除。</td></tr>`;
+            }
 
             document.getElementById('commTotalPax').innerText = `${totalPaxCount} Pax`;
             document.getElementById('commTotalUnpaid').innerText = `RM${totalUnpaidAmount.toFixed(2)}`;
