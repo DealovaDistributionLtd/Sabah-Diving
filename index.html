@@ -37,6 +37,10 @@
         ::-webkit-scrollbar-track { background: #f1f5f9; }
         ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
         ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+        /* Language display modes */
+        body[data-lang="en"] .zh-part { display: none; }
+        body[data-lang="zh"] .en-part { display: none; }
         
         @media print {
             * {
@@ -77,7 +81,7 @@
         }
     </style>
 </head>
-<body class="text-slate-800 min-h-screen antialiased selection:bg-sky-500 selection:text-white">
+<body data-lang="bi" class="text-slate-800 min-h-screen antialiased selection:bg-sky-500 selection:text-white">
 
     <!-- GLOBAL LOADING SPINNER OVERLAY -->
     <div id="loadingOverlay" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-[100] flex flex-col items-center justify-center transition-opacity opacity-0 pointer-events-none">
@@ -102,11 +106,11 @@
                         🌊
                     </div>
                     <div>
-                        <h2 class="font-bold text-slate-900 text-sm">Sabah Operations / 沙巴运营</h2>
-                        <p class="text-[10px] text-slate-400">Navigation Menu / 导航菜单</p>
+                        <h2 class="font-bold text-slate-900 text-sm"><span class="en-part">Sabah Operations</span><span class="zh-part"> / 沙巴运营</span></h2>
+                        <p class="text-[10px] text-slate-400"><span class="en-part">Navigation Menu</span><span class="zh-part"> / 导航菜单</span></p>
                     </div>
                 </div>
-                <button onclick="toggleMenu()" class="p-2 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition" title="Close Menu / 关闭菜单">
+                <button onclick="toggleMenu()" class="p-2 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition" title="Close / 关闭">
                     ✕
                 </button>
             </div>
@@ -114,32 +118,18 @@
             <!-- Unified Drawer Links -->
             <nav class="space-y-2">
                 <a href="owner.html" class="flex items-center gap-3 px-4 py-3 rounded-2xl bg-indigo-50 text-indigo-700 font-bold text-xs shadow-sm"><span>🔐</span> Owner Control Panel / 站长主控台</a>
-                <a href="index.html" class="flex items-center gap-3 px-4 py-3 rounded-2xl bg-sky-50 text-sky-700 font-bold text-xs shadow-sm">
-                    <span>📋</span> Master Bookings / 预订总表
-                </a>
-                <a href="manifest.html" class="flex items-center gap-3 px-4 py-3 rounded-2xl text-slate-600 hover:bg-slate-50 font-semibold text-xs transition">
-                    <span>🚤</span> Daily Manifest / 每日船期清单
-                </a>
-                <a href="schedule.html" class="flex items-center gap-3 px-4 py-3 rounded-2xl text-slate-600 hover:bg-slate-50 font-semibold text-xs transition">
-                    <span>📅</span> Master Calendar / 全屏日程表
-                </a>
-                <a href="finance.html" class="flex items-center gap-3 px-4 py-3 rounded-2xl text-slate-600 hover:bg-slate-50 font-semibold text-xs transition">
-                    <span>📈</span> Financial Ledger / 财务利润报表
-                </a>
-                <a href="weather.html" class="flex items-center gap-3 px-4 py-3 rounded-2xl text-slate-600 hover:bg-slate-50 font-semibold text-xs transition">
-                    <span>⛅</span> Marine Weather / 海洋天气监测
-                </a>
-                <a href="commission.html" class="flex items-center gap-3 px-4 py-3 rounded-2xl text-slate-600 hover:bg-slate-50 font-semibold text-xs transition">
-                    <span>💰</span> Assistant Commission / 助理提成
-                </a>
-                <a href="reviews.html" class="flex items-center gap-3 px-4 py-3 rounded-2xl text-slate-600 hover:bg-slate-50 font-semibold text-xs transition">
-                    <span>⭐</span> Guest Review Kiosk / 客户评价填写
-                </a>
+                <a href="index.html" class="flex items-center gap-3 px-4 py-3 rounded-2xl bg-sky-50 text-sky-700 font-bold text-xs shadow-sm"><span>📋</span> Master Bookings / 预订总表</a>
+                <a href="manifest.html" class="flex items-center gap-3 px-4 py-3 rounded-2xl text-slate-600 hover:bg-slate-50 font-semibold text-xs transition"><span>🚤</span> Daily Manifest / 每日船期清单</a>
+                <a href="schedule.html" class="flex items-center gap-3 px-4 py-3 rounded-2xl text-slate-600 hover:bg-slate-50 font-semibold text-xs transition"><span>📅</span> Master Calendar / 全屏日程表</a>
+                <a href="finance.html" class="flex items-center gap-3 px-4 py-3 rounded-2xl text-slate-600 hover:bg-slate-50 font-semibold text-xs transition"><span>📈</span> Financial Ledger / 财务利润报表</a>
+                <a href="weather.html" class="flex items-center gap-3 px-4 py-3 rounded-2xl text-slate-600 hover:bg-slate-50 font-semibold text-xs transition"><span>⛅</span> Marine Weather / 海洋天气监测</a>
+                <a href="commission.html" class="flex items-center gap-3 px-4 py-3 rounded-2xl text-slate-600 hover:bg-slate-50 font-semibold text-xs transition"><span>💰</span> Assistant Commission / 助理提成</a>
+                <a href="reviews.html" class="flex items-center gap-3 px-4 py-3 rounded-2xl text-slate-600 hover:bg-slate-50 font-semibold text-xs transition"><span>⭐</span> Guest Review Kiosk / 客户评价填写</a>
             </nav>
         </div>
 
         <div class="pt-4 border-t border-slate-100 text-[11px] text-slate-400 text-center">
-            Sabah Diving System v4.1 • 沙巴潜水系统
+            Sabah Diving System v4.2 • 沙巴潜水系统
         </div>
     </div>
 
@@ -217,10 +207,9 @@
     </div>
 
     <div class="max-w-[96%] mx-auto px-2 sm:px-6 py-6 sm:py-10">
-        <!-- Header Section (Fixed for Tablets & Mobile) -->
-        <header class="flex justify-between items-center mb-6 light-panel p-5 sm:p-6 rounded-3xl gap-4">
+        <!-- Header Section -->
+        <header class="flex flex-wrap justify-between items-center mb-6 light-panel p-5 sm:p-6 rounded-3xl gap-4">
             <div class="flex items-center gap-3.5">
-                <!-- Hamburger Button -->
                 <button onclick="toggleMenu()" class="p-2.5 rounded-2xl light-input hover:border-sky-400 text-slate-700 transition flex items-center justify-center shadow-sm" title="Open Menu / 打开菜单">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
@@ -232,18 +221,25 @@
                 </div>
                 <div>
                     <h1 class="text-base sm:text-xl font-bold tracking-tight text-slate-900 flex items-center gap-2">
-                        Sabah Diving Operations Dashboard / 沙巴潜水运营控制台
+                        <span class="en-part">Sabah Diving Operations Dashboard</span><span class="zh-part"> / 沙巴潜水运营控制台</span>
                     </h1>
                     <p class="text-slate-500 text-xs mt-0.5">
-                        Premium Guest Bookings, MYR Smart Pricing & Google Calendar Sync • 高端客户预订、MYR 智能价格联动与 Google 日历自动化管理系统
+                        <span class="en-part">Bookings, MYR Pricing & Google Calendar Sync</span><span class="zh-part"> • 客户预订、MYR 智能价格联动与 Google 日历同步</span>
                     </p>
                 </div>
             </div>
             
-            <div class="flex items-center gap-3">
+            <div class="flex items-center gap-2.5 flex-wrap">
+                <!-- Language Mode Toggle -->
+                <div class="flex items-center bg-slate-100 p-1 rounded-full border border-slate-200 text-[11px] font-bold">
+                    <button onclick="setLangMode('bi')" id="lang-bi" class="px-2.5 py-1 rounded-full bg-sky-600 text-white">EN/中文</button>
+                    <button onclick="setLangMode('en')" id="lang-en" class="px-2.5 py-1 rounded-full text-slate-600">EN</button>
+                    <button onclick="setLangMode('zh')" id="lang-zh" class="px-2.5 py-1 rounded-full text-slate-600">中文</button>
+                </div>
+
                 <div id="syncStatus" class="hidden sm:flex text-xs px-3.5 py-2 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 font-semibold items-center gap-2 shadow-sm">
                     <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-                    Sync Active / 已同步
+                    <span class="en-part">Sync Active</span><span class="zh-part"> / 已同步</span>
                 </div>
             </div>
         </header>
@@ -256,7 +252,7 @@
                 <div class="flex justify-between items-center mb-6">
                     <h2 id="formTitle" class="text-base sm:text-lg font-bold text-sky-700 flex items-center gap-2.5">
                         <span class="w-7 h-7 rounded-lg bg-sky-50 border border-sky-200 flex items-center justify-center text-xs text-sky-600">➕</span> 
-                        New Booking Entry / 录入新预订
+                        <span class="en-part">New Booking Entry</span><span class="zh-part"> / 录入新预订</span>
                     </h2>
                     <button id="cancelEditBtn" onclick="resetFormMode()" class="hidden text-xs bg-rose-50 text-rose-600 border border-rose-200 px-3.5 py-1.5 rounded-xl hover:bg-rose-100 transition font-semibold">
                         Cancel Edit / 取消编辑
@@ -269,8 +265,8 @@
                     <input type="hidden" id="bookingDate">
 
                     <div>
-                        <label class="block text-xs font-bold text-slate-600 mb-1.5">Full Name / 全名 (中/拼音)</label>
-                        <input type="text" id="fullName" required class="w-full light-input rounded-xl px-3.5 py-3 text-sm focus:outline-none" placeholder="Enter full name / 请输入全名">
+                        <label class="block text-xs font-bold text-slate-600 mb-1.5">Full Name / 全名</label>
+                        <input type="text" id="fullName" required class="w-full light-input rounded-xl px-3.5 py-3 text-sm focus:outline-none" placeholder="Full Name / 请输入全名">
                     </div>
 
                     <div>
@@ -287,17 +283,17 @@
                     </div>
 
                     <div>
-                        <label class="block text-xs font-bold text-slate-600 mb-1.5">Age (Auto) / 年龄（自动计算）</label>
-                        <input type="text" id="guestAge" readonly class="w-full bg-slate-100 border border-slate-200 rounded-xl px-3.5 py-3 text-sm text-sky-700 font-bold" placeholder="Auto-calculated / 自动计算">
+                        <label class="block text-xs font-bold text-slate-600 mb-1.5">Age / 年龄</label>
+                        <input type="text" id="guestAge" readonly class="w-full bg-slate-100 border border-slate-200 rounded-xl px-3.5 py-3 text-sm text-sky-700 font-bold" placeholder="Auto / 自动计算">
                     </div>
 
                     <div>
-                        <label class="block text-xs font-bold text-slate-600 mb-1.5">Passport Number / 护照号码</label>
-                        <input type="text" id="passport" required class="w-full light-input rounded-xl px-3.5 py-3 text-sm focus:outline-none" placeholder="Enter passport number / 请输入护照号">
+                        <label class="block text-xs font-bold text-slate-600 mb-1.5">Passport No. / 护照号码</label>
+                        <input type="text" id="passport" required class="w-full light-input rounded-xl px-3.5 py-3 text-sm focus:outline-none" placeholder="Passport / 请输入护照号">
                     </div>
 
                     <div>
-                        <label class="block text-xs font-bold text-slate-600 mb-1.5">Number of Pax / 人数</label>
+                        <label class="block text-xs font-bold text-slate-600 mb-1.5">Pax / 人数</label>
                         <input type="number" id="pax" min="1" value="1" oninput="onPaxOrPackageChange()" required class="w-full light-input rounded-xl px-3.5 py-3 text-sm focus:outline-none">
                     </div>
 
@@ -316,35 +312,35 @@
                     </div>
 
                     <div>
-                        <label class="block text-xs font-bold text-slate-600 mb-1.5">Package Type / 项目类型</label>
+                        <label class="block text-xs font-bold text-slate-600 mb-1.5">Package / 项目类型</label>
                         <select id="packageType" onchange="onPaxOrPackageChange()" class="w-full light-input rounded-xl px-3.5 py-3 text-sm focus:outline-none cursor-pointer">
                             <!-- Populated dynamically -->
                         </select>
                     </div>
 
                     <div>
-                        <label class="block text-xs font-bold text-slate-600 mb-1.5">Payment Method / 收款方式</label>
+                        <label class="block text-xs font-bold text-slate-600 mb-1.5">Payment / 收款方式</label>
                         <select id="paymentMethod" class="w-full light-input rounded-xl px-3.5 py-3 text-sm focus:outline-none">
                             <option value="WeChat Pay">WeChat Pay / 微信支付</option>
                             <option value="Alipay">Alipay / 支付宝</option>
                             <option value="Bank Transfer">Bank Transfer / 银行转账</option>
-                            <option value="TNG (Touch 'n Go)">TNG (Touch 'n Go) / 电子钱包</option>
+                            <option value="TNG (Touch 'n Go)">TNG / 电子钱包</option>
                             <option value="Cash">Cash / 现金</option>
                         </select>
                     </div>
 
                     <div>
-                        <label class="block text-xs font-bold text-slate-600 mb-1.5">Total Price (RM) / 总价（可修改）</label>
+                        <label class="block text-xs font-bold text-slate-600 mb-1.5">Total (RM) / 总价</label>
                         <input type="number" id="totalPrice" oninput="calculateBalance()" required class="w-full light-input rounded-xl px-3.5 py-3 text-sm focus:outline-none font-bold text-sky-700" placeholder="0.00">
                     </div>
 
                     <div>
-                        <label class="block text-xs font-bold text-slate-600 mb-1.5">Deposit Paid (RM) / 已付定金</label>
+                        <label class="block text-xs font-bold text-slate-600 mb-1.5">Deposit (RM) / 定金</label>
                         <input type="number" id="depositPaid" oninput="calculateBalance()" required class="w-full light-input rounded-xl px-3.5 py-3 text-sm focus:outline-none" placeholder="0.00">
                     </div>
 
                     <div>
-                        <label class="block text-xs font-bold text-slate-600 mb-1.5">Balance Due (RM) / 尾款</label>
+                        <label class="block text-xs font-bold text-slate-600 mb-1.5">Balance (RM) / 尾款</label>
                         <input type="number" id="balanceDue" readonly class="w-full bg-slate-100 border border-slate-200 rounded-xl px-3.5 py-3 text-sm text-emerald-700 font-bold" placeholder="0.00">
                     </div>
 
@@ -364,16 +360,16 @@
                         <div class="flex flex-col sm:flex-row gap-3">
                             <div class="flex items-center gap-2.5 light-input px-3.5 py-3 rounded-xl shrink-0">
                                 <input type="checkbox" id="hotelPickupToggle" onchange="toggleHotelInput()" class="w-4 h-4 accent-sky-600 cursor-pointer rounded">
-                                <label for="hotelPickupToggle" class="text-xs font-semibold text-slate-700 cursor-pointer">Hotel Pick-up / 需要酒店接送</label>
+                                <label for="hotelPickupToggle" class="text-xs font-semibold text-slate-700 cursor-pointer">Pick-up / 酒店接送</label>
                             </div>
-                            <input type="text" id="hotelName" disabled placeholder="Enter hotel name / 请输入酒店名称" class="w-full light-input rounded-xl px-3.5 py-3 text-sm focus:outline-none text-slate-400 cursor-not-allowed">
+                            <input type="text" id="hotelName" disabled placeholder="Hotel name / 请输入酒店名称" class="w-full light-input rounded-xl px-3.5 py-3 text-sm focus:outline-none text-slate-400 cursor-not-allowed">
                         </div>
-                        <input type="text" id="remarks" class="w-full light-input rounded-xl px-3.5 py-3 text-sm focus:outline-none" placeholder="Additional remarks (e.g. gear size, dietary needs) / 备注（如装备尺码、饮食要求）">
+                        <input type="text" id="remarks" class="w-full light-input rounded-xl px-3.5 py-3 text-sm focus:outline-none" placeholder="Remarks (gear, diet) / 备注（装备尺码、饮食要求）">
                     </div>
 
                     <div class="sm:col-span-4 flex justify-end mt-3">
                         <button type="submit" id="submitBtn" class="w-full sm:w-auto bg-gradient-to-r from-sky-500 to-cyan-600 hover:from-sky-400 hover:to-cyan-500 text-white font-bold px-8 py-3.5 rounded-xl text-sm transition shadow-lg shadow-sky-500/20 flex items-center justify-center gap-2">
-                            Save & Sync to Sheet & Calendar 🚀 / 保存并同步表格与日历
+                            Save & Sync 🚀 / 保存并同步
                         </button>
                     </div>
 
@@ -385,20 +381,17 @@
                 <div class="flex flex-col lg:flex-row justify-between items-start lg:items-center mb-6 gap-4">
                     <h2 class="text-base sm:text-lg font-bold text-sky-700 flex items-center gap-2.5">
                         <span class="w-7 h-7 rounded-lg bg-sky-50 border border-sky-200 flex items-center justify-center text-xs text-sky-600">📋</span> 
-                        Master Booking Database / 预订总表
+                        <span class="en-part">Master Booking Database</span><span class="zh-part"> / 预订总表</span>
                     </h2>
 
-                    <!-- Search Bar & Filter Tabs Container -->
                     <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full lg:w-auto">
-                        <!-- Live Search Input -->
                         <div class="relative">
                             <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-slate-400 text-xs">🔍</span>
-                            <input type="text" id="searchQuery" oninput="renderTable()" placeholder="Search name, passport, hotel / 搜索姓名、护照、酒店..." class="light-input rounded-2xl pl-9 pr-4 py-2 text-xs w-full sm:w-64 focus:outline-none">
+                            <input type="text" id="searchQuery" oninput="renderTable()" placeholder="Search / 搜索姓名、护照、酒店..." class="light-input rounded-2xl pl-9 pr-4 py-2 text-xs w-full sm:w-64 focus:outline-none">
                         </div>
 
-                        <!-- Quick Filter Tabs -->
                         <div class="flex flex-wrap gap-1.5 bg-slate-100 p-1.5 rounded-2xl border border-slate-200">
-                            <button onclick="filterTab('All')" id="tab-All" class="px-3.5 py-1.5 text-xs font-semibold rounded-xl bg-sky-600 text-white shadow-sm transition">All / 全部</button>
+                            <button onclick="filterTab('All')" id="tab-All" class="px-3.5 py-1.5 text-xs font-bold rounded-xl bg-sky-600 text-white shadow-sm transition">All / 全部</button>
                             <button onclick="filterTab('Confirmed')" id="tab-Confirmed" class="px-3.5 py-1.5 text-xs font-semibold rounded-xl text-slate-600 hover:text-slate-900 transition">Confirmed / 已确认</button>
                             <button onclick="filterTab('Pending')" id="tab-Pending" class="px-3.5 py-1.5 text-xs font-semibold rounded-xl text-slate-600 hover:text-slate-900 transition">Pending / 待定</button>
                             <button onclick="filterTab('Completed')" id="tab-Completed" class="px-3.5 py-1.5 text-xs font-semibold rounded-xl text-slate-600 hover:text-slate-900 transition">Completed / 已完成</button>
@@ -412,24 +405,22 @@
                             <tr class="border-b border-slate-200 text-slate-500 uppercase tracking-wider font-bold">
                                 <th class="py-3.5 px-3">Name / 姓名</th>
                                 <th class="py-3.5 px-3">Gender / 性别</th>
-                                <th class="py-3.5 px-3">DOB & Age / 出生日期与年龄</th>
-                                <th class="py-3.5 px-3">Passport / 护照号</th>
+                                <th class="py-3.5 px-3">DOB & Age / 出生与年龄</th>
+                                <th class="py-3.5 px-3">Passport / 护照</th>
                                 <th class="py-3.5 px-3">Pax / 人数</th>
-                                <th class="py-3.5 px-3">Activity Date / 活动日期</th>
+                                <th class="py-3.5 px-3">Date / 活动日期</th>
                                 <th class="py-3.5 px-3">Location / 地点</th>
                                 <th class="py-3.5 px-3">Package / 套餐</th>
                                 <th class="py-3.5 px-3">Total / 总价</th>
                                 <th class="py-3.5 px-3">Deposit / 定金</th>
                                 <th class="py-3.5 px-3">Balance / 尾款</th>
-                                <th class="py-3.5 px-3">Payment / 付款方式</th>
+                                <th class="py-3.5 px-3">Payment / 收款</th>
                                 <th class="py-3.5 px-3">Status / 状态</th>
                                 <th class="py-3.5 px-3">Remarks / 备注</th>
                                 <th class="py-3.5 px-3 text-center">Actions / 操作</th>
                             </tr>
                         </thead>
-                        <tbody id="bookingTableBody" class="divide-y divide-slate-100">
-                            <!-- Dynamic rows populate here -->
-                        </tbody>
+                        <tbody id="bookingTableBody" class="divide-y divide-slate-100"></tbody>
                     </table>
                 </div>
             </div>
@@ -437,7 +428,6 @@
         </div>
     </div>
 
-    <!-- Hidden Iframe to guarantee Google Apps Script POST success -->
     <iframe name="hidden_iframe" id="hidden_iframe" style="display:none;"></iframe>
 
     <script>
@@ -453,20 +443,20 @@
                 { name: "DSD: 1 Day/3 Dives + Hike (Tun Sakaran) / 敦沙卡兰体验潜+登山", price: 975.00 },
                 { name: "Fun Dive: 1 Day / 6 Dives / 欢乐潜 1天6潜", price: 935.00 },
                 { name: "Fun Dive: 2 Days / 9 Dives / 欢乐潜 2天9潜", price: 1505.00 },
-                { name: "Fun Dive: 2 Days / 9 Dives (1D Sipadan) / 欢乐潜 2天9潜(含1天诗巴丹)", price: 2170.00 },
+                { name: "Fun Dive: 2 Days / 9 Dives (1D Sipadan) / 欢乐潜 2天9潜(1天诗巴丹)", price: 2170.00 },
                 { name: "Fun Dive: 3 Days / 12 Dives / 欢乐潜 3天12潜", price: 2075.00 },
-                { name: "Fun Dive: 3 Days / 12 Dives (1D Sipadan) / 欢乐潜 3天12潜(含1天诗巴丹)", price: 2740.00 },
+                { name: "Fun Dive: 3 Days / 12 Dives (1D Sipadan) / 欢乐潜 3天12潜(1天诗巴丹)", price: 2740.00 },
                 { name: "Fun Dive: 4 Days / 15 Dives / 欢乐潜 4天15潜", price: 2643.00 },
-                { name: "Fun Dive: 4 Days / 15 Dives (1D Sipadan) / 欢乐潜 4天15潜(含1天诗巴丹)", price: 3308.00 },
-                { name: "Fun Dive: 4 Days / 15 Dives (2D Sipadan) / 欢乐潜 4天15潜(含2天诗巴丹)", price: 3975.00 },
+                { name: "Fun Dive: 4 Days / 15 Dives (1D Sipadan) / 欢乐潜 4天15潜(1天诗巴丹)", price: 3308.00 },
+                { name: "Fun Dive: 4 Days / 15 Dives (2D Sipadan) / 欢乐潜 4天15潜(2天诗巴丹)", price: 3975.00 },
                 { name: "Fun Dive: 5 Days / 18 Dives / 欢乐潜 5天18潜", price: 3212.00 },
-                { name: "Fun Dive: 5 Days / 18 Dives (1D Sipadan) / 欢乐潜 5天18潜(含1天诗巴丹)", price: 3878.00 },
-                { name: "Fun Dive: 5 Days / 18 Dives (2D Sipadan) / 欢乐潜 5天18潜(含2天诗巴丹)", price: 4544.00 },
+                { name: "Fun Dive: 5 Days / 18 Dives (1D Sipadan) / 欢乐潜 5天18潜(1天诗巴丹)", price: 3878.00 },
+                { name: "Fun Dive: 5 Days / 18 Dives (2D Sipadan) / 欢乐潜 5天18潜(2天诗巴丹)", price: 4544.00 },
                 { name: "PADI Course: 2 Days Open Water / PADI 2天开放水域课程", price: 1908.00 },
                 { name: "PADI Course: 3 Days OW + 3 Fun Dives / PADI 3天OW+3潜", price: 2477.00 },
                 { name: "PADI Course: 2 Days AOW + 3 Fun Dives / PADI 2天AOW+3潜", price: 1992.00 },
                 { name: "PADI Course: 2 Days AOW + Sipadan / PADI 2天AOW+诗巴丹", price: 2742.00 },
-                { name: "PADI Course: 3 Days Rescue + EFR / PADI 3天救援+紧急第一反应", price: 2528.00 },
+                { name: "PADI Course: 3 Days Rescue + EFR / PADI 3天救援+EFR", price: 2528.00 },
                 { name: "PADI Course: 6D5N OW + AOW Combo / PADI 6天5晚OW+AOW套课", price: 3900.00 }
             ],
             "Tun Sakaran Marine Park": [
@@ -479,10 +469,44 @@
             ],
             "Dreamer Island (淘梦岛)": [
                 { name: "Dreamer Island: Day Trip / 上岛日游门票", price: 200.00 },
-                { name: "Dreamer Island: Package A (2 DSD + Lunch + Gear + Drone) / 套餐A(2潜+午餐+装备+无人机)", price: 520.00 },
-                { name: "Dreamer Island: Package B (2 DSD + Lunch + Gear + Drone + Edited Footage) / 套餐B(含剪辑成片)", price: 620.00 }
+                { name: "Dreamer Island: Package A (2 DSD + Drone) / 套餐A(2潜+无人机)", price: 520.00 },
+                { name: "Dreamer Island: Package B (2 DSD + Video) / 套餐B(含剪辑成片)", price: 620.00 }
             ]
         };
+
+        function setLangMode(mode) {
+            document.body.setAttribute('data-lang', mode);
+            ['bi', 'en', 'zh'].forEach(m => {
+                const btn = document.getElementById(`lang-${m}`);
+                if (!btn) return;
+                btn.className = (m === mode)
+                    ? "px-2.5 py-1 rounded-full bg-sky-600 text-white"
+                    : "px-2.5 py-1 rounded-full text-slate-600";
+            });
+        }
+
+        function formatBilingualGender(g) {
+            const val = (g || '').toLowerCase();
+            if (val.includes('female') || val.includes('女')) return 'Female / 女';
+            if (val.includes('male') || val.includes('男')) return 'Male / 男';
+            return g || '-';
+        }
+
+        function formatBilingualStatus(s) {
+            const val = (s || '').toLowerCase();
+            if (val.includes('complet') || val.includes('完成')) return 'Completed / 已完成';
+            if (val.includes('pending') || val.includes('待定')) return 'Pending / 待定';
+            if (val.includes('cancel') || val.includes('取消')) return 'Cancelled / 已取消';
+            return 'Confirmed / 已确认';
+        }
+
+        function formatBilingualLocation(loc) {
+            const val = (loc || '').toLowerCase();
+            if (val.includes('dreamer') || val.includes('淘梦')) return 'Dreamer Island / 淘梦岛';
+            if (val.includes('sakaran') || val.includes('敦沙卡兰')) return 'Tun Sakaran Marine Park / 敦沙卡兰海洋公园';
+            if (val.includes('semporna') || val.includes('仙本那')) return 'Semporna & Bum Bum / 仙本那与邦邦岛';
+            return loc || '-';
+        }
 
         function calculateAgeText(dobStr) {
             if (!dobStr) return '';
@@ -496,7 +520,7 @@
                 age--;
             }
 
-            if (age < 0) return 'Invalid date / 日期无效';
+            if (age < 0) return 'Invalid / 日期无效';
             return `${age} years old / ${age}岁`;
         }
 
@@ -551,14 +575,10 @@
         function isDateBlocked(activityDate) {
             const saved = localStorage.getItem('sabah_diver_timeoff');
             if (!saved) return false;
-
             try {
                 const range = JSON.parse(saved);
-                if (activityDate >= range.start && activityDate <= range.end) {
-                    return true;
-                }
+                if (activityDate >= range.start && activityDate <= range.end) return true;
             } catch(e) {}
-            
             return false;
         }
 
@@ -569,7 +589,6 @@
             
             pkgSelect.innerHTML = '';
             const items = locationPackages[selectedLoc] || [];
-            
             items.forEach(item => {
                 const el = document.createElement('option');
                 el.value = item.name;
@@ -577,20 +596,16 @@
                 el.setAttribute('data-price', item.price);
                 pkgSelect.appendChild(el);
             });
-
             onPaxOrPackageChange();
         }
 
         function onPaxOrPackageChange() {
             const pkgSelect = document.getElementById('packageType');
             const selectedOption = pkgSelect.options[pkgSelect.selectedIndex];
-            
             if (selectedOption) {
                 const unitPrice = parseFloat(selectedOption.getAttribute('data-price')) || 0;
                 const pax = parseInt(document.getElementById('pax').value) || 1;
-                const calculatedTotal = unitPrice * pax;
-                
-                document.getElementById('totalPrice').value = calculatedTotal.toFixed(2);
+                document.getElementById('totalPrice').value = (unitPrice * pax).toFixed(2);
                 calculateBalance();
             }
         }
@@ -654,11 +669,9 @@
             ['All', 'Confirmed', 'Pending', 'Completed'].forEach(t => {
                 const btn = document.getElementById(`tab-${t}`);
                 btn.textContent = tabLabels[t];
-                if (t === tabName) {
-                    btn.className = "px-3.5 py-1.5 text-xs font-bold rounded-xl bg-sky-600 text-white shadow-sm transition";
-                } else {
-                    btn.className = "px-3.5 py-1.5 text-xs font-semibold rounded-xl text-slate-600 hover:text-slate-900 transition";
-                }
+                btn.className = (t === tabName)
+                    ? "px-3.5 py-1.5 text-xs font-bold rounded-xl bg-sky-600 text-white shadow-sm transition"
+                    : "px-3.5 py-1.5 text-xs font-semibold rounded-xl text-slate-600 hover:text-slate-900 transition";
             });
             renderTable();
         }
@@ -666,12 +679,10 @@
         function copyReviewLink(name, pkg) {
             const baseUrl = window.location.href.substring(0, window.location.href.lastIndexOf('/') + 1);
             const reviewUrl = `${baseUrl}reviews.html?name=${encodeURIComponent(name)}&pkg=${encodeURIComponent(pkg)}`;
-            
             navigator.clipboard.writeText(reviewUrl).then(() => {
-                alert(`✅ Review link copied successfully for [${name}]!\n直接评价链接已复制，可发送给客户：\n\n${reviewUrl}`);
-            }).catch(err => {
-                console.error('Failed to copy review link: ', err);
-                prompt("Copy review link manually / 请手动复制评价链接:", reviewUrl);
+                alert(`✅ Review link copied / 评价链接已复制 [${name}]\n\n${reviewUrl}`);
+            }).catch(() => {
+                prompt("Copy link / 请复制评价链接:", reviewUrl);
             });
         }
 
@@ -679,7 +690,6 @@
             const voucherElement = document.getElementById('voucherModalContent');
             const shareBtn = document.getElementById('shareImgBtn');
             const originalText = shareBtn.innerHTML;
-
             const originalMaxHeight = voucherElement.style.maxHeight;
             const originalOverflow = voucherElement.style.overflow;
             voucherElement.style.maxHeight = 'none';
@@ -687,16 +697,8 @@
 
             try {
                 shareBtn.disabled = true;
-                shareBtn.innerHTML = "⏳ Generating Full Image / 正在生成完整长图...";
-
-                const canvas = await html2canvas(voucherElement, {
-                    scale: 2,
-                    useCORS: true,
-                    backgroundColor: '#ffffff',
-                    windowWidth: voucherElement.scrollWidth,
-                    windowHeight: voucherElement.scrollHeight
-                });
-
+                shareBtn.innerHTML = "⏳ Generating / 生成中...";
+                const canvas = await html2canvas(voucherElement, { scale: 2, useCORS: true, backgroundColor: '#ffffff' });
                 voucherElement.style.maxHeight = originalMaxHeight;
                 voucherElement.style.overflow = originalOverflow;
 
@@ -707,11 +709,7 @@
 
                     if (navigator.canShare && navigator.canShare({ files: [file] })) {
                         try {
-                            await navigator.share({
-                                title: `Sabah Diving Voucher - ${guestName} / 沙巴潜水预订凭证`,
-                                text: `Official Booking Voucher for ${guestName} / 官方预订确认凭证`,
-                                files: [file]
-                            });
+                            await navigator.share({ title: `Voucher - ${guestName} / 预订凭证`, files: [file] });
                             shareBtn.innerHTML = originalText;
                             shareBtn.disabled = false;
                             return;
@@ -728,17 +726,14 @@
                     link.href = URL.createObjectURL(blob);
                     link.download = fileName;
                     link.click();
-
                     shareBtn.innerHTML = originalText;
                     shareBtn.disabled = false;
-                    alert("✅ Full voucher image generated & downloaded successfully!\n完整确认单长图已生成并下载，可直接转发至微信！");
+                    alert("✅ Voucher saved / 凭证长图已下载！");
                 }, 'image/png');
-
             } catch (err) {
-                console.error("Error generating image:", err);
                 voucherElement.style.maxHeight = originalMaxHeight;
                 voucherElement.style.overflow = originalOverflow;
-                alert("Failed to generate voucher image. / 生成凭证图片失败。");
+                alert("Failed to generate image. / 生成图片失败。");
                 shareBtn.innerHTML = originalText;
                 shareBtn.disabled = false;
             }
@@ -746,25 +741,23 @@
 
         function generatePDFVoucher(name, gender, dob, age, passport, actDate, location, pkg, pax, total, deposit, balance, paymentMethod, status, remarks) {
             document.getElementById('modalName').innerText = name;
-            document.getElementById('modalGender').innerText = gender;
+            document.getElementById('modalGender').innerText = formatBilingualGender(gender);
             document.getElementById('modalDOB').innerText = dob || '-';
             document.getElementById('modalAge').innerText = age || calculateAgeText(dob) || '-';
             document.getElementById('modalPassport').innerText = passport;
             document.getElementById('modalPax').innerText = `${pax} Pax / ${pax}人`;
             document.getElementById('modalActivityDate').innerText = actDate;
-            document.getElementById('modalLocation').innerText = location;
+            document.getElementById('modalLocation').innerText = formatBilingualLocation(location);
             document.getElementById('modalPackage').innerText = pkg;
             document.getElementById('modalPaymentMethod').innerText = paymentMethod;
-            
             document.getElementById('modalTotal').innerText = `RM${total}`;
 
             const todayStr = new Date().toLocaleDateString('en-CA');
-            let displayStatus = status;
+            let displayStatus = formatBilingualStatus(status);
             let displayDeposit = deposit;
             let displayBalance = balance;
 
             const isCompleted = (actDate && actDate < todayStr && !status.toLowerCase().includes('cancel')) || status.toLowerCase().includes('complet');
-
             if (isCompleted) {
                 displayStatus = "Completed / 已完成";
                 displayDeposit = total; 
@@ -776,10 +769,9 @@
             
             const modalStatusEl = document.getElementById('modalStatus');
             modalStatusEl.innerText = displayStatus;
-            
-            if (displayStatus.toLowerCase().includes('complet')) {
+            if (displayStatus.includes('Completed')) {
                 modalStatusEl.className = "px-3 py-1 bg-sky-50 text-sky-700 border border-sky-200 rounded-lg text-xs font-bold shrink-0";
-            } else if (displayStatus.toLowerCase().includes('pending')) {
+            } else if (displayStatus.includes('Pending')) {
                 modalStatusEl.className = "px-3 py-1 bg-amber-50 text-amber-700 border border-amber-200 rounded-lg text-xs font-bold shrink-0";
             } else {
                 modalStatusEl.className = "px-3 py-1 bg-emerald-50 text-emerald-700 border border-emerald-200 rounded-lg text-xs font-bold shrink-0";
@@ -797,21 +789,19 @@
             document.getElementById('editRowIndex').value = rowIndex;
             document.getElementById('bookingDate').value = bookingDate || new Date().toLocaleDateString('en-CA');
             document.getElementById('fullName').value = fullName;
-            document.getElementById('gender').value = gender;
+            document.getElementById('gender').value = formatBilingualGender(gender);
             document.getElementById('dateOfBirth').value = dob || '';
             updateAgeDisplay();
             document.getElementById('passport').value = passport;
             document.getElementById('pax').value = pax;
             document.getElementById('activityDate').value = activityDate;
-            
             document.getElementById('location').value = location;
             onLocationChange();
             document.getElementById('packageType').value = pkg;
-
             document.getElementById('totalPrice').value = total;
             document.getElementById('depositPaid').value = deposit;
             document.getElementById('paymentMethod').value = paymentMethod;
-            document.getElementById('status').value = status;
+            document.getElementById('status').value = formatBilingualStatus(status);
 
             if (remarks.includes('[Hotel Pick-up / 酒店接送:')) {
                 const match = remarks.match(/\[Hotel Pick-up \/ 酒店接送: (.*?)\]/);
@@ -828,9 +818,8 @@
             }
 
             calculateBalance();
-
-            document.getElementById('formTitle').innerHTML = `<span class="w-7 h-7 rounded-lg bg-sky-50 border border-sky-200 flex items-center justify-center text-xs text-sky-600">✏️</span> Edit Booking (Row ${rowIndex}) / 修改预订（第 ${rowIndex} 行）`;
-            document.getElementById('submitBtn').innerText = "Update Booking 🔄 / 更新预订";
+            document.getElementById('formTitle').innerHTML = `<span class="w-7 h-7 rounded-lg bg-sky-50 border border-sky-200 flex items-center justify-center text-xs text-sky-600">✏️</span> Edit Booking / 修改预订 (Row ${rowIndex} / 第 ${rowIndex} 行)`;
+            document.getElementById('submitBtn').innerText = "Update / 更新预订 🔄";
             document.getElementById('cancelEditBtn').classList.remove('hidden');
             window.scrollTo({top: 0, behavior: 'smooth'});
         }
@@ -842,34 +831,27 @@
             document.getElementById('guestAge').value = '';
             setTodayDates();
             onLocationChange();
-            document.getElementById('formTitle').innerHTML = '<span class="w-7 h-7 rounded-lg bg-sky-50 border border-sky-200 flex items-center justify-center text-xs text-sky-600">➕</span> New Booking Entry / 录入新预订';
-            document.getElementById('submitBtn').innerText = "Save & Sync to Sheet & Calendar 🚀 / 保存并同步表格与日历";
+            document.getElementById('formTitle').innerHTML = '<span class="w-7 h-7 rounded-lg bg-sky-50 border border-sky-200 flex items-center justify-center text-xs text-sky-600">➕</span> <span class="en-part">New Booking Entry</span><span class="zh-part"> / 录入新预订</span>';
+            document.getElementById('submitBtn').innerText = "Save & Sync 🚀 / 保存并同步";
             document.getElementById('cancelEditBtn').classList.add('hidden');
         }
 
         async function deleteBooking(rowIndex, name) {
-            if (!confirm(`Are you sure you want to delete the booking for [${name}]?\n您确定要删除【${name}】的预订吗？`)) {
-                return;
-            }
-
-            showLoading("Deleting Booking / 正在删除预订...");
+            if (!confirm(`Delete booking for [${name}]?\n确定删除【${name}】的预订吗？`)) return;
+            showLoading("Deleting / 正在删除...");
 
             const form = document.createElement('form');
             form.method = 'POST';
             form.action = APPS_SCRIPT_URL;
             form.target = 'hidden_iframe';
 
-            const inputAction = document.createElement('input');
-            inputAction.type = 'hidden';
-            inputAction.name = 'action';
-            inputAction.value = 'delete';
-            form.appendChild(inputAction);
-
-            const inputRow = document.createElement('input');
-            inputRow.type = 'hidden';
-            inputRow.name = 'rowIndex';
-            inputRow.value = rowIndex;
-            form.appendChild(inputRow);
+            [['action', 'delete'], ['rowIndex', rowIndex]].forEach(([k, v]) => {
+                const input = document.createElement('input');
+                input.type = 'hidden';
+                input.name = k;
+                input.value = v;
+                form.appendChild(input);
+            });
 
             document.body.appendChild(form);
             form.submit();
@@ -877,14 +859,13 @@
 
             setTimeout(() => {
                 hideLoading();
-                alert("Booking deleted successfully! / 预订已成功删除！");
+                alert("Deleted! / 已删除！");
                 fetchBookings();
             }, 2000);
         }
 
         function handleFormSubmit(event) {
             event.preventDefault();
-            
             const submitBtn = document.getElementById('submitBtn');
             const editRowIndex = document.getElementById('editRowIndex').value;
             const isEditing = editRowIndex !== '';
@@ -896,7 +877,7 @@
             const aDateVal = document.getElementById('activityDate').value;
 
             if (isDateBlocked(aDateVal)) {
-                alert(`⚠️ Vacation Notice / 休假提示：\n\nYou have set time-off / vacation covering ${aDateVal}.\nNew bookings cannot be accepted during your absence.\n您已设置 ${aDateVal} 期间的休假，无法接收新预订。`);
+                alert(`⚠️ Vacation / 休假提示: ${aDateVal}`);
                 return;
             }
 
@@ -915,42 +896,17 @@
             if (aDateVal < todayStr && !statusVal.toLowerCase().includes('cancel')) {
                 statusVal = "Completed / 已完成";
             }
-
             if (statusVal.toLowerCase().includes('complet')) {
                 depositVal = totalVal; 
                 balanceVal = "0.00";
             }
 
-            if (!isEditing) {
-                const duplicateFound = bookings.some(b => {
-                    const existingName = (b["Full Name"] || '').trim().toLowerCase();
-                    const existingPassport = (b["Passport"] || '').trim().toUpperCase();
-                    const existingActivityDate = (b["Activity Date"] || '').toString().replace(/^'/, '').trim();
-                    const status = (b["Status"] || '').toLowerCase();
-
-                    if (status.includes('cancelled')) return false;
-
-                    const matchesNameOrPassport = (existingPassport === passportInput) || (existingName === fullNameInput.toLowerCase());
-                    const matchesDate = (existingActivityDate === aDateVal);
-
-                    return matchesNameOrPassport && matchesDate;
-                });
-
-                if (duplicateFound) {
-                    const confirmDuplicate = confirm(`⚠️ Duplicate Warning / 重复预订提醒：\n\nIt looks like [${fullNameInput}] (Passport / 护照: ${passportInput}) already has a diving activity scheduled on ${aDateVal}.\nDo you still want to proceed with saving this duplicate booking?\n\n检测到【${fullNameInput}】在 ${aDateVal} 已有预订记录，是否仍要继续保存？`);
-                    if (!confirmDuplicate) {
-                        return;
-                    }
-                }
-            }
-
-            showLoading(isEditing ? "Updating Booking & Calendar... / 正在更新预订与日历..." : "Syncing to Google Sheet & Calendar... / 正在同步至表格与日历...");
+            showLoading(isEditing ? "Updating / 正在更新..." : "Syncing / 正在同步...");
             submitBtn.disabled = true;
 
             let remarksVal = document.getElementById('remarks').value.trim();
             const isHotelChecked = document.getElementById('hotelPickupToggle').checked;
             const hotelVal = document.getElementById('hotelName').value.trim();
-
             if (isHotelChecked && hotelVal) {
                 const hotelString = `[Hotel Pick-up / 酒店接送: ${hotelVal}]`;
                 remarksVal = remarksVal ? `${hotelString} - ${remarksVal}` : hotelString;
@@ -985,13 +941,13 @@
                 "Remarks": remarksVal
             };
 
-            for (const key in fields) {
+            Object.entries(fields).forEach(([k, v]) => {
                 const input = document.createElement('input');
                 input.type = 'hidden';
-                input.name = key;
-                input.value = fields[key];
+                input.name = k;
+                input.value = v;
                 form.appendChild(input);
-            }
+            });
 
             document.body.appendChild(form);
             form.submit();
@@ -999,10 +955,8 @@
 
             setTimeout(() => {
                 hideLoading();
-                alert(isEditing ? "Booking updated successfully! / 预订已成功更新！" : "Booking saved & Google Calendar synced successfully! / 预订已保存并同步至 Google 日历！");
-                
+                alert(isEditing ? "Updated! / 已更新！" : "Saved & Synced! / 已保存并同步！");
                 generatePDFVoucher(fullNameInput, genderVal, dobVal, ageVal, passportInput, aDateVal, locationVal, pkgVal, paxVal, totalVal, depositVal, balanceVal, paymentMethodVal, statusVal, remarksVal);
-
                 resetFormMode();
                 fetchBookings();
                 submitBtn.disabled = false;
@@ -1019,44 +973,20 @@
             let filtered = bookings.filter(b => {
                 let actDate = (b["Activity Date"] || '').toString().replace(/^'/, '').trim();
                 let status = (b["Status"] || '').toLowerCase();
-
                 if (actDate && actDate < todayStr && !status.includes('cancel')) {
                     b["Status"] = "Completed / 已完成";
                 }
-
                 const currentStatus = (b["Status"] || '').toLowerCase();
-                const matchesTab = (currentTab === 'All' || currentStatus.includes(currentTab.toLowerCase()));
-                
-                if (!matchesTab) return false;
-
+                if (currentTab !== 'All' && !currentStatus.includes(currentTab.toLowerCase())) return false;
                 if (searchTerm) {
-                    const name = (b["Full Name"] || '').toLowerCase();
-                    const passport = (b["Passport"] || '').toLowerCase();
-                    const remarks = (b["Remarks"] || '').toLowerCase();
-                    const location = (b["Location"] || '').toLowerCase();
-                    return name.includes(searchTerm) || passport.includes(searchTerm) || remarks.includes(searchTerm) || location.includes(searchTerm);
+                    return [b["Full Name"], b["Passport"], b["Remarks"], b["Location"]]
+                        .some(v => (v || '').toLowerCase().includes(searchTerm));
                 }
                 return true;
             });
 
-            filtered.sort((a, b) => {
-                const dateA = (a["Activity Date"] || '').toString().replace(/^'/, '').trim();
-                const dateB = (b["Activity Date"] || '').toString().replace(/^'/, '').trim();
-                
-                const isAUpcoming = dateA >= todayStr;
-                const isBUpcoming = dateB >= todayStr;
-
-                if (isAUpcoming && !isBUpcoming) return -1;
-                if (!isAUpcoming && isBUpcoming) return 1;
-
-                if (dateA !== dateB) {
-                    return dateA.localeCompare(dateB); 
-                }
-                return parseInt(b._rowIndex || 0) - parseInt(a._rowIndex || 0);
-            });
-
-            if (!filtered || filtered.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="15" class="py-8 text-center text-slate-400 text-sm">No matching bookings found. 暂无符合条件的预订记录。</td></tr>`;
+            if (!filtered.length) {
+                tbody.innerHTML = `<tr><td colspan="15" class="py-8 text-center text-slate-400 text-sm">No matching bookings / 暂无预订记录</td></tr>`;
                 return;
             }
 
@@ -1066,12 +996,12 @@
                 const cleanActivityDate = (b["Activity Date"] || '').toString().replace(/^'/, '');
                 const cleanDOB = (b["Date of Birth"] || '').toString().replace(/^'/, '').trim();
                 const computedAge = b["Age"] || calculateAgeText(cleanDOB) || '';
-                const dobAgeDisplay = cleanDOB ? `${cleanDOB}${computedAge ? ` (${computedAge})` : ''}` : '-';
-                const rawStatus = b["Status"] || '';
+                const dobAgeDisplay = cleanDOB ? `${cleanDOB} (${computedAge})` : '-';
+                const biStatus = formatBilingualStatus(b["Status"] || '');
+                const biGender = formatBilingualGender(b["Gender"] || '');
+                const biLocation = formatBilingualLocation(b["Location"] || '');
                 const name = b["Full Name"] || '';
-                const gender = b["Gender"] || '';
                 const passport = b["Passport"] || '';
-                const location = b["Location"] || '';
                 const pkg = b["Package"] || '';
                 const pax = b["Pax"] || 1;
                 const total = b["Total Price"] || 0;
@@ -1080,56 +1010,40 @@
                 const paymentMethod = b["Payment Method"] || '';
                 const remarks = b["Remarks"] || '-';
 
-                if (rawStatus.toLowerCase().includes('complet')) {
+                if (biStatus.includes('Completed')) {
                     deposit = total;
                     balance = 0;
                 }
 
                 let badgeClass = "bg-emerald-50 text-emerald-700 border border-emerald-200 px-2.5 py-1 rounded-lg font-semibold";
-                if (rawStatus.toLowerCase().includes('pending')) {
-                    badgeClass = "bg-amber-50 text-amber-700 border border-amber-200 px-2.5 py-1 rounded-lg font-semibold";
-                } else if (rawStatus.toLowerCase().includes('cancel')) {
-                    badgeClass = "bg-rose-50 text-rose-700 border border-rose-200 px-2.5 py-1 rounded-lg font-semibold";
-                } else if (rawStatus.toLowerCase().includes('complet')) {
-                    badgeClass = "bg-sky-50 text-sky-700 border border-sky-200 px-2.5 py-1 rounded-lg font-semibold";
-                }
+                if (biStatus.includes('Pending')) badgeClass = "bg-amber-50 text-amber-700 border border-amber-200 px-2.5 py-1 rounded-lg font-semibold";
+                else if (biStatus.includes('Cancelled')) badgeClass = "bg-rose-50 text-rose-700 border border-rose-200 px-2.5 py-1 rounded-lg font-semibold";
+                else if (biStatus.includes('Completed')) badgeClass = "bg-sky-50 text-sky-700 border border-sky-200 px-2.5 py-1 rounded-lg font-semibold";
 
-                let reviewLinkBadge = '';
-                if (rawStatus.toLowerCase().includes('complet')) {
-                    reviewLinkBadge = `<button onclick="copyReviewLink('${name.replace(/'/g, "\\'")}', '${pkg.replace(/'/g, "\\'")}')" class="inline-flex items-center gap-1 bg-amber-50 hover:bg-amber-100 text-amber-700 border border-amber-200 px-2 py-0.5 rounded-lg text-[10px] font-bold transition shadow-xs" title="Copy guest review link / 复制客户评价链接">⭐ Review / 评价</button>`;
-                }
+                const reviewLinkBadge = biStatus.includes('Completed')
+                    ? `<button onclick="copyReviewLink('${name.replace(/'/g, "\\'")}', '${pkg.replace(/'/g, "\\'")}')" class="inline-flex items-center gap-1 bg-amber-50 hover:bg-amber-100 text-amber-700 border border-amber-200 px-2 py-0.5 rounded-lg text-[10px] font-bold">⭐ Review / 评价</button>`
+                    : '';
 
                 tbody.innerHTML += `
                     <tr class="hover:bg-slate-50/80 transition">
-                        <td class="py-3.5 px-3 font-bold text-slate-900">
-                            <div class="flex items-center gap-2">
-                                <span>${name}</span>
-                                ${reviewLinkBadge}
-                            </div>
-                        </td>
-                        <td class="py-3.5 px-3 text-slate-500">${gender}</td>
+                        <td class="py-3.5 px-3 font-bold text-slate-900"><div class="flex items-center gap-2"><span>${name}</span>${reviewLinkBadge}</div></td>
+                        <td class="py-3.5 px-3 text-slate-500">${biGender}</td>
                         <td class="py-3.5 px-3 text-slate-600">${dobAgeDisplay}</td>
                         <td class="py-3.5 px-3 text-slate-500">${passport}</td>
                         <td class="py-3.5 px-3 text-center text-sky-700 font-bold">${pax}</td>
                         <td class="py-3.5 px-3 text-sky-700 font-semibold">${cleanActivityDate}</td>
-                        <td class="py-3.5 px-3 text-slate-600">${location}</td>
+                        <td class="py-3.5 px-3 text-slate-600">${biLocation}</td>
                         <td class="py-3.5 px-3 text-slate-600" title="${pkg}">${pkg}</td>
                         <td class="py-3.5 px-3 text-slate-800 font-medium">RM${total}</td>
                         <td class="py-3.5 px-3 text-emerald-600 font-medium">RM${deposit}</td>
                         <td class="py-3.5 px-3 text-rose-600 font-bold">RM${balance}</td>
                         <td class="py-3.5 px-3 text-slate-500">${paymentMethod}</td>
-                        <td class="py-3.5 px-3"><span class="${badgeClass}">${rawStatus}</span></td>
+                        <td class="py-3.5 px-3"><span class="${badgeClass}">${biStatus}</span></td>
                         <td class="py-3.5 px-3 text-slate-500 truncate max-w-[150px]" title="${remarks}">${remarks}</td>
                         <td class="py-3.5 px-3 text-center flex items-center justify-center gap-1.5 flex-wrap">
-                            <button onclick="generatePDFVoucher('${name.replace(/'/g, "\\'")}', '${gender}', '${cleanDOB}', '${computedAge}', '${passport}', '${cleanActivityDate}', '${location.replace(/'/g, "\\'")}', '${pkg.replace(/'/g, "\\'")}', '${pax}', '${total}', '${deposit}', '${balance}', '${paymentMethod}', '${rawStatus}', '${remarks.replace(/'/g, "\\'")}')" class="bg-amber-50 hover:bg-amber-100 text-amber-700 border border-amber-200 px-2.5 py-1 rounded-xl text-xs font-bold transition shadow-sm" title="Generate printable booking voucher / 生成预订凭证">
-                                📄 Voucher / 凭证
-                            </button>
-                            <button onclick="editBooking('${rowIndex}', '${cleanBookingDate}', '${name.replace(/'/g, "\\'")}', '${gender}', '${cleanDOB}', '${passport}', '${pax}', '${cleanActivityDate}', '${location.replace(/'/g, "\\'")}', '${pkg.replace(/'/g, "\\'")}', '${total}', '${deposit}', '${paymentMethod}', '${rawStatus}', '${remarks.replace(/'/g, "\\'")}')" class="bg-sky-50 hover:bg-sky-100 text-sky-700 border border-sky-200 px-2.5 py-1 rounded-xl text-xs font-bold transition shadow-sm" title="Edit booking / 编辑预订">
-                                ✏️ Edit / 编辑
-                            </button>
-                            <button onclick="deleteBooking('${rowIndex}', '${name.replace(/'/g, "\\'")}')" class="bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 px-2.5 py-1 rounded-xl text-xs font-bold transition shadow-sm" title="Delete booking / 删除预订">
-                                🗑️ Delete / 删除
-                            </button>
+                            <button onclick="generatePDFVoucher('${name.replace(/'/g, "\\'")}', '${biGender}', '${cleanDOB}', '${computedAge}', '${passport}', '${cleanActivityDate}', '${biLocation.replace(/'/g, "\\'")}', '${pkg.replace(/'/g, "\\'")}', '${pax}', '${total}', '${deposit}', '${balance}', '${paymentMethod}', '${biStatus}', '${remarks.replace(/'/g, "\\'")}')" class="bg-amber-50 hover:bg-amber-100 text-amber-700 border border-amber-200 px-2.5 py-1 rounded-xl text-xs font-bold">📄 Voucher / 凭证</button>
+                            <button onclick="editBooking('${rowIndex}', '${cleanBookingDate}', '${name.replace(/'/g, "\\'")}', '${biGender}', '${cleanDOB}', '${passport}', '${pax}', '${cleanActivityDate}', '${(b["Location"] || '').replace(/'/g, "\\'")}', '${pkg.replace(/'/g, "\\'")}', '${total}', '${deposit}', '${paymentMethod}', '${biStatus}', '${remarks.replace(/'/g, "\\'")}')" class="bg-sky-50 hover:bg-sky-100 text-sky-700 border border-sky-200 px-2.5 py-1 rounded-xl text-xs font-bold">✏️ Edit / 编辑</button>
+                            <button onclick="deleteBooking('${rowIndex}', '${name.replace(/'/g, "\\'")}')" class="bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 px-2.5 py-1 rounded-xl text-xs font-bold">🗑️ Delete / 删除</button>
                         </td>
                     </tr>
                 `;
