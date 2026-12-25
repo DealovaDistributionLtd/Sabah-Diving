@@ -139,7 +139,7 @@
         </div>
 
         <div class="pt-4 border-t border-slate-100 text-[11px] text-slate-400 text-center">
-            Sabah Diving System v3.9
+            Sabah Diving System v4.0
         </div>
     </div>
 
@@ -161,6 +161,8 @@
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs mb-4 bg-slate-50 p-3.5 rounded-2xl border border-slate-100">
                 <div><span class="text-slate-400">Guest Name / 姓名:</span> <strong id="modalName" class="text-slate-900">-</strong></div>
                 <div><span class="text-slate-400">Gender / 性别:</span> <span id="modalGender" class="text-slate-700">-</span></div>
+                <div><span class="text-slate-400">Date of Birth / 出生日期:</span> <span id="modalDOB" class="text-slate-700">-</span></div>
+                <div><span class="text-slate-400">Age / 年龄:</span> <strong id="modalAge" class="text-slate-900">-</strong></div>
                 <div><span class="text-slate-400">Passport / 护照号:</span> <span id="modalPassport" class="text-slate-700">-</span></div>
                 <div><span class="text-slate-400">Number of Pax / 人数:</span> <strong id="modalPax" class="text-sky-700">-</strong></div>
             </div>
@@ -277,6 +279,16 @@
                             <option value="Male / 男">Male / 男</option>
                             <option value="Female / 女">Female / 女</option>
                         </select>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-slate-600 mb-1.5">出生日期 (Date of Birth)</label>
+                        <input type="date" id="dateOfBirth" onchange="updateAgeDisplay()" oninput="updateAgeDisplay()" class="w-full light-input rounded-xl px-3.5 py-3 text-sm focus:outline-none cursor-pointer">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-slate-600 mb-1.5">年龄 (Age - Auto)</label>
+                        <input type="text" id="guestAge" readonly class="w-full bg-slate-100 border border-slate-200 rounded-xl px-3.5 py-3 text-sm text-sky-700 font-bold" placeholder="Auto-calculated / 自动计算">
                     </div>
 
                     <div>
@@ -400,6 +412,7 @@
                             <tr class="border-b border-slate-200 text-slate-500 uppercase tracking-wider font-bold">
                                 <th class="py-3.5 px-3">姓名 (Name)</th>
                                 <th class="py-3.5 px-3">性别</th>
+                                <th class="py-3.5 px-3">出生日期 / 年龄</th>
                                 <th class="py-3.5 px-3">护照号</th>
                                 <th class="py-3.5 px-3">人数</th>
                                 <th class="py-3.5 px-3">活动日期</th>
@@ -471,6 +484,27 @@
             ]
         };
 
+        function calculateAgeText(dobStr) {
+            if (!dobStr) return '';
+            const dob = new Date(dobStr + 'T00:00:00');
+            if (isNaN(dob.getTime())) return '';
+
+            const today = new Date();
+            let age = today.getFullYear() - dob.getFullYear();
+            const monthDiff = today.getMonth() - dob.getMonth();
+            if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < dob.getDate())) {
+                age--;
+            }
+
+            if (age < 0) return 'Invalid date';
+            return `${age} years old`;
+        }
+
+        function updateAgeDisplay() {
+            const dobStr = document.getElementById('dateOfBirth').value;
+            document.getElementById('guestAge').value = calculateAgeText(dobStr);
+        }
+
         function showLoading(text = "Loading Data...") {
             document.getElementById('loadingText').innerText = text;
             const overlay = document.getElementById('loadingOverlay');
@@ -500,7 +534,7 @@
             setTodayDates();
             onLocationChange();
             
-            ['activityDate'].forEach(id => {
+            ['activityDate', 'dateOfBirth'].forEach(id => {
                 const el = document.getElementById(id);
                 if(el) {
                     el.addEventListener('click', function() {
@@ -703,9 +737,11 @@
             }
         }
 
-        function generatePDFVoucher(name, gender, passport, actDate, location, pkg, pax, total, deposit, balance, paymentMethod, status, remarks) {
+        function generatePDFVoucher(name, gender, dob, age, passport, actDate, location, pkg, pax, total, deposit, balance, paymentMethod, status, remarks) {
             document.getElementById('modalName').innerText = name;
             document.getElementById('modalGender').innerText = gender;
+            document.getElementById('modalDOB').innerText = dob || '-';
+            document.getElementById('modalAge').innerText = age || calculateAgeText(dob) || '-';
             document.getElementById('modalPassport').innerText = passport;
             document.getElementById('modalPax').innerText = `${pax} Pax`;
             document.getElementById('modalActivityDate').innerText = actDate;
@@ -750,11 +786,13 @@
             document.getElementById('voucherModal').classList.add('hidden');
         }
 
-        function editBooking(rowIndex, bookingDate, fullName, gender, passport, pax, activityDate, location, pkg, total, deposit, paymentMethod, status, remarks) {
+        function editBooking(rowIndex, bookingDate, fullName, gender, dob, passport, pax, activityDate, location, pkg, total, deposit, paymentMethod, status, remarks) {
             document.getElementById('editRowIndex').value = rowIndex;
             document.getElementById('bookingDate').value = bookingDate || new Date().toLocaleDateString('en-CA');
             document.getElementById('fullName').value = fullName;
             document.getElementById('gender').value = gender;
+            document.getElementById('dateOfBirth').value = dob || '';
+            updateAgeDisplay();
             document.getElementById('passport').value = passport;
             document.getElementById('pax').value = pax;
             document.getElementById('activityDate').value = activityDate;
@@ -793,6 +831,8 @@
         function resetFormMode() {
             document.getElementById('bookingForm').reset();
             document.getElementById('editRowIndex').value = '';
+            document.getElementById('dateOfBirth').value = '';
+            document.getElementById('guestAge').value = '';
             setTodayDates();
             onLocationChange();
             document.getElementById('formTitle').innerHTML = '<span class="w-7 h-7 rounded-lg bg-sky-50 border border-sky-200 flex items-center justify-center text-xs text-sky-600">➕</span> New Booking Entry / 录入新预订';
@@ -843,6 +883,8 @@
             const isEditing = editRowIndex !== '';
 
             const fullNameInput = document.getElementById('fullName').value.trim();
+            const dobVal = document.getElementById('dateOfBirth').value;
+            const ageVal = calculateAgeText(dobVal);
             const passportInput = document.getElementById('passport').value.trim().toUpperCase();
             const aDateVal = document.getElementById('activityDate').value;
 
@@ -921,6 +963,8 @@
                 "Booking Date": bDateVal,
                 "Full Name": fullNameInput,
                 "Gender": genderVal,
+                "Date of Birth": dobVal,
+                "Age": ageVal,
                 "Passport": passportInput,
                 "Pax": paxVal,
                 "Activity Date": aDateVal,
@@ -950,7 +994,7 @@
                 hideLoading();
                 alert(isEditing ? "Booking updated successfully!" : "Booking saved & Google Calendar synced successfully!");
                 
-                generatePDFVoucher(fullNameInput, genderVal, passportInput, aDateVal, locationVal, pkgVal, paxVal, totalVal, depositVal, balanceVal, paymentMethodVal, statusVal, remarksVal);
+                generatePDFVoucher(fullNameInput, genderVal, dobVal, ageVal, passportInput, aDateVal, locationVal, pkgVal, paxVal, totalVal, depositVal, balanceVal, paymentMethodVal, statusVal, remarksVal);
 
                 resetFormMode();
                 fetchBookings();
@@ -1005,7 +1049,7 @@
             });
 
             if (!filtered || filtered.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="14" class="py-8 text-center text-slate-400 text-sm">No matching bookings found. 暂无符合条件的预订记录。</td></tr>`;
+                tbody.innerHTML = `<tr><td colspan="15" class="py-8 text-center text-slate-400 text-sm">No matching bookings found. 暂无符合条件的预订记录。</td></tr>`;
                 return;
             }
 
@@ -1013,6 +1057,9 @@
                 const rowIndex = b._rowIndex;
                 const cleanBookingDate = (b["Booking Date"] || '').toString().replace(/^'/, '');
                 const cleanActivityDate = (b["Activity Date"] || '').toString().replace(/^'/, '');
+                const cleanDOB = (b["Date of Birth"] || '').toString().replace(/^'/, '').trim();
+                const computedAge = b["Age"] || calculateAgeText(cleanDOB) || '';
+                const dobAgeDisplay = cleanDOB ? `${cleanDOB}${computedAge ? ` (${computedAge})` : ''}` : '-';
                 const rawStatus = b["Status"] || '';
                 const name = b["Full Name"] || '';
                 const gender = b["Gender"] || '';
@@ -1054,6 +1101,7 @@
                             </div>
                         </td>
                         <td class="py-3.5 px-3 text-slate-500">${gender}</td>
+                        <td class="py-3.5 px-3 text-slate-600">${dobAgeDisplay}</td>
                         <td class="py-3.5 px-3 text-slate-500">${passport}</td>
                         <td class="py-3.5 px-3 text-center text-sky-700 font-bold">${pax}</td>
                         <td class="py-3.5 px-3 text-sky-700 font-semibold">${cleanActivityDate}</td>
@@ -1066,10 +1114,10 @@
                         <td class="py-3.5 px-3"><span class="${badgeClass}">${rawStatus}</span></td>
                         <td class="py-3.5 px-3 text-slate-500 truncate max-w-[150px]" title="${remarks}">${remarks}</td>
                         <td class="py-3.5 px-3 text-center flex items-center justify-center gap-1.5 flex-wrap">
-                            <button onclick="generatePDFVoucher('${name.replace(/'/g, "\\'")}', '${gender}', '${passport}', '${cleanActivityDate}', '${location.replace(/'/g, "\\'")}', '${pkg.replace(/'/g, "\\'")}', '${pax}', '${total}', '${deposit}', '${balance}', '${paymentMethod}', '${rawStatus}', '${remarks.replace(/'/g, "\\'")}')" class="bg-amber-50 hover:bg-amber-100 text-amber-700 border border-amber-200 px-2.5 py-1 rounded-xl text-xs font-bold transition shadow-sm" title="Generate printable booking voucher">
+                            <button onclick="generatePDFVoucher('${name.replace(/'/g, "\\'")}', '${gender}', '${cleanDOB}', '${computedAge}', '${passport}', '${cleanActivityDate}', '${location.replace(/'/g, "\\'")}', '${pkg.replace(/'/g, "\\'")}', '${pax}', '${total}', '${deposit}', '${balance}', '${paymentMethod}', '${rawStatus}', '${remarks.replace(/'/g, "\\'")}')" class="bg-amber-50 hover:bg-amber-100 text-amber-700 border border-amber-200 px-2.5 py-1 rounded-xl text-xs font-bold transition shadow-sm" title="Generate printable booking voucher">
                                 📄 Voucher
                             </button>
-                            <button onclick="editBooking('${rowIndex}', '${cleanBookingDate}', '${name.replace(/'/g, "\\'")}', '${gender}', '${passport}', '${pax}', '${cleanActivityDate}', '${location.replace(/'/g, "\\'")}', '${pkg.replace(/'/g, "\\'")}', '${total}', '${deposit}', '${paymentMethod}', '${rawStatus}', '${remarks.replace(/'/g, "\\'")}')" class="bg-sky-50 hover:bg-sky-100 text-sky-700 border border-sky-200 px-2.5 py-1 rounded-xl text-xs font-bold transition shadow-sm" title="Edit booking">
+                            <button onclick="editBooking('${rowIndex}', '${cleanBookingDate}', '${name.replace(/'/g, "\\'")}', '${gender}', '${cleanDOB}', '${passport}', '${pax}', '${cleanActivityDate}', '${location.replace(/'/g, "\\'")}', '${pkg.replace(/'/g, "\\'")}', '${total}', '${deposit}', '${paymentMethod}', '${rawStatus}', '${remarks.replace(/'/g, "\\'")}')" class="bg-sky-50 hover:bg-sky-100 text-sky-700 border border-sky-200 px-2.5 py-1 rounded-xl text-xs font-bold transition shadow-sm" title="Edit booking">
                                 ✏️ Edit
                             </button>
                             <button onclick="deleteBooking('${rowIndex}', '${name.replace(/'/g, "\\'")}')" class="bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 px-2.5 py-1 rounded-xl text-xs font-bold transition shadow-sm" title="Delete booking">
