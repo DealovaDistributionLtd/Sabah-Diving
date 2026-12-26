@@ -124,7 +124,7 @@
         </div>
 
         <div class="pt-4 border-t border-slate-100 text-[11px] text-slate-400 text-center">
-            Sabah Diving System v4.1 • 沙巴潜水系统
+            Sabah Diving System v4.2 • 沙巴潜水系统
         </div>
     </div>
 
@@ -169,6 +169,10 @@
                     <span class="text-slate-400">Payment Method / 收款方式:</span>
                     <span id="modalPaymentMethod" class="text-slate-800">-</span>
                 </div>
+                <div class="flex justify-between py-1.5 border-b border-slate-100">
+                    <span class="text-slate-400">Form Status / 表格状态:</span>
+                    <strong id="modalFormStatus" class="text-slate-800">-</strong>
+                </div>
             </div>
 
             <div class="bg-sky-50/50 p-3.5 rounded-2xl border border-sky-100 text-xs mb-4 space-y-1.5">
@@ -196,11 +200,14 @@
 
             <div class="no-print flex flex-col gap-3 pt-3 border-t border-slate-100">
                 <div class="flex flex-col sm:flex-row gap-2">
+                    <button onclick="sendFormsViaWeChat()" class="flex-1 bg-emerald-700 hover:bg-emerald-800 text-white font-bold px-4 py-2.5 rounded-xl text-xs transition shadow-sm flex items-center justify-center gap-1.5">
+                        💬 Send Form (WeChat) / 发送表格
+                    </button>
                     <button onclick="shareVoucherAsImage()" id="shareImgBtn" class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-4 py-2.5 rounded-xl text-xs transition shadow-sm flex items-center justify-center gap-1.5">
-                        📷 Share Image / 生成并分享图片
+                        📷 Share Image / 分享图片
                     </button>
                     <button onclick="window.print()" class="flex-1 bg-sky-600 hover:bg-sky-700 text-white font-bold px-4 py-2.5 rounded-xl text-xs transition shadow-sm flex items-center justify-center gap-1.5">
-                        🖨️ Print / Save PDF / 打印或存为 PDF
+                        🖨️ Print / PDF
                     </button>
                 </div>
                 <div class="flex justify-between items-center">
@@ -372,7 +379,16 @@
                         </select>
                     </div>
 
-                    <div class="sm:col-span-2 flex flex-col gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-600 mb-1.5">Form Status / 表格状态</label>
+                        <select id="formStatus" class="w-full light-input rounded-xl px-3.5 py-3 text-sm focus:outline-none">
+                            <option value="Pending / 待签">Pending / 待签</option>
+                            <option value="Liability Signed / 免责已签">Liability Signed / 免责已签</option>
+                            <option value="All Signed / 全部已签">All Signed / 全部已签</option>
+                        </select>
+                    </div>
+
+                    <div class="sm:col-span-2 lg:col-span-3 flex flex-col gap-3">
                         <label class="block text-xs font-bold text-slate-600">Hotel Pick-up & Remarks / 酒店接送与备注</label>
                         <div class="flex flex-col sm:flex-row gap-3">
                             <div class="flex items-center gap-2.5 light-input px-3.5 py-3 rounded-xl shrink-0">
@@ -433,6 +449,7 @@
                                 <th class="py-3.5 px-3">Balance / 尾款</th>
                                 <th class="py-3.5 px-3">Payment / 付款方式</th>
                                 <th class="py-3.5 px-3">Status / 状态</th>
+                                <th class="py-3.5 px-3">Form / 表格状态</th>
                                 <th class="py-3.5 px-3">Remarks / 备注</th>
                                 <th class="py-3.5 px-3 text-center">Actions / 操作</th>
                             </tr>
@@ -449,6 +466,10 @@
 
     <script>
         const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwK2rXybI46SdZBTj-kTUDN-H6LV1dwgZjV8il5jX1xDpppCCdu_7YGnueYiCT47mI/exec";
+
+        // TODO: Replace with your real PDF links (e.g., on Cloudflare Pages: semporna-landing2025.pages.dev)
+        const LIABILITY_FORM_URL = "https://semporna-landing2025.pages.dev/Chinese-Liability-Form-2026.pdf";
+        const MEDICAL_FORM_URL = "https://semporna-landing2025.pages.dev/PADI-Medical-Questionnaire-ZH.pdf";
 
         let bookings = [];
         let currentTab = 'All';
@@ -542,6 +563,42 @@
                     `备注：所有参加者（不论年龄）均须签署免责声明书。`
                 );
             }
+        }
+
+        function buildWeChatFormMessage(name, dob, actDate, pkg) {
+            const ageNum = getAgeNumber(dob);
+            const needsMedical = ageNum !== null && ageNum > 45;
+
+            return [
+                `🌊 Sabah Diving Pre-Dive Forms / 潜水前表格确认`,
+                `Guest / 姓名: ${name}`,
+                `Date / 日期: ${actDate}`,
+                `Package / 套餐: ${pkg}`,
+                ``,
+                `1. Required for ALL guests / 所有人必签:`,
+                `   PADI Liability Release / 免责与风险承担协议书`,
+                `   ${LIABILITY_FORM_URL}`,
+                ``,
+                needsMedical
+                    ? `2. REQUIRED (Age 45+) / 45岁以上必签:\n   PADI Medical Questionnaire / PADI 健康问卷\n   ${MEDICAL_FORM_URL}`
+                    : `2. Optional unless any "Yes" / 如有“是”项需填写:\n   PADI Medical Questionnaire / PADI 健康问卷\n   ${MEDICAL_FORM_URL}`,
+                ``,
+                `Please sign and send back before diving. / 请在潜水前签署并发回给我们。谢谢！`
+            ].join('\n');
+        }
+
+        function sendFormsViaWeChat(nameOverride, dobOverride, actDateOverride, pkgOverride) {
+            const name = (nameOverride || document.getElementById('modalName').innerText || '').trim();
+            const dob = (dobOverride || document.getElementById('modalDOB').innerText || '').trim();
+            const actDate = (actDateOverride || document.getElementById('modalActivityDate').innerText || '').trim();
+            const pkg = (pkgOverride || document.getElementById('modalPackage').innerText || '').trim();
+
+            const message = buildWeChatFormMessage(name, dob, actDate, pkg);
+            navigator.clipboard.writeText(message).then(() => {
+                alert(`✅ WeChat message copied! Paste it into WeChat.\n微信文案已复制，直接粘贴发送即可：\n\n${message}`);
+            }).catch(() => {
+                prompt("Copy WeChat message manually / 请手动复制微信文案:", message);
+            });
         }
 
         function showLoading(text = "Loading Data... / 正在加载数据...") {
@@ -749,7 +806,7 @@
             }
         }
 
-        function generatePDFVoucher(name, gender, dob, age, passport, actDate, location, pkg, pax, total, deposit, balance, paymentMethod, status, remarks) {
+        function generatePDFVoucher(name, gender, dob, age, passport, actDate, location, pkg, pax, total, deposit, balance, paymentMethod, status, formStatus, remarks) {
             document.getElementById('modalName').innerText = name;
             document.getElementById('modalGender').innerText = gender;
             document.getElementById('modalDOB').innerText = dob || '-';
@@ -760,6 +817,7 @@
             document.getElementById('modalLocation').innerText = location;
             document.getElementById('modalPackage').innerText = pkg;
             document.getElementById('modalPaymentMethod').innerText = paymentMethod;
+            document.getElementById('modalFormStatus').innerText = formStatus || 'Pending / 待签';
             document.getElementById('modalTotal').innerText = `RM${total}`;
 
             const ageNum = getAgeNumber(dob);
@@ -803,7 +861,7 @@
             document.getElementById('voucherModal').classList.add('hidden');
         }
 
-        function editBooking(rowIndex, bookingDate, fullName, gender, dob, passport, pax, activityDate, location, pkg, total, deposit, paymentMethod, status, remarks) {
+        function editBooking(rowIndex, bookingDate, fullName, gender, dob, passport, pax, activityDate, location, pkg, total, deposit, paymentMethod, status, formStatus, remarks) {
             document.getElementById('editRowIndex').value = rowIndex;
             document.getElementById('bookingDate').value = bookingDate || new Date().toLocaleDateString('en-CA');
             document.getElementById('fullName').value = fullName;
@@ -821,6 +879,7 @@
             document.getElementById('depositPaid').value = deposit;
             document.getElementById('paymentMethod').value = paymentMethod;
             document.getElementById('status').value = status;
+            document.getElementById('formStatus').value = formStatus || 'Pending / 待签';
 
             if (remarks.includes('[Hotel Pick-up / 酒店接送:')) {
                 const match = remarks.match(/\[Hotel Pick-up \/ 酒店接送: (.*?)\]/);
@@ -848,6 +907,7 @@
             document.getElementById('editRowIndex').value = '';
             document.getElementById('dateOfBirth').value = '';
             document.getElementById('guestAge').value = '';
+            document.getElementById('formStatus').value = 'Pending / 待签';
             document.getElementById('ageWarningBanner').classList.add('hidden');
             lastAlertedDOB = '';
             setTodayDates();
@@ -923,6 +983,7 @@
             let balanceVal = document.getElementById('balanceDue').value;
             const paymentMethodVal = document.getElementById('paymentMethod').value;
             let statusVal = document.getElementById('status').value;
+            const formStatusVal = document.getElementById('formStatus').value;
 
             const todayStr = new Date().toLocaleDateString('en-CA');
             if (aDateVal < todayStr && !statusVal.toLowerCase().includes('cancel')) {
@@ -984,6 +1045,7 @@
                 "Balance Due": balanceVal,
                 "Payment Method": paymentMethodVal,
                 "Status": statusVal,
+                "Form Status": formStatusVal,
                 "Remarks": remarksVal
             };
 
@@ -1002,7 +1064,7 @@
             setTimeout(() => {
                 hideLoading();
                 alert(isEditing ? "Booking updated successfully! / 预订已更新！" : "Booking saved & synced! / 预订已保存并同步！");
-                generatePDFVoucher(fullNameInput, genderVal, dobVal, ageVal, passportInput, aDateVal, locationVal, pkgVal, paxVal, totalVal, depositVal, balanceVal, paymentMethodVal, statusVal, remarksVal);
+                generatePDFVoucher(fullNameInput, genderVal, dobVal, ageVal, passportInput, aDateVal, locationVal, pkgVal, paxVal, totalVal, depositVal, balanceVal, paymentMethodVal, statusVal, formStatusVal, remarksVal);
                 resetFormMode();
                 fetchBookings();
                 submitBtn.disabled = false;
@@ -1025,7 +1087,7 @@
                 const currentStatus = (b["Status"] || '').toLowerCase();
                 if (currentTab !== 'All' && !currentStatus.includes(currentTab.toLowerCase())) return false;
                 if (searchTerm) {
-                    return [b["Full Name"], b["Passport"], b["Remarks"], b["Location"]]
+                    return [b["Full Name"], b["Passport"], b["Remarks"], b["Location"], b["Form Status"]]
                         .some(v => (v || '').toLowerCase().includes(searchTerm));
                 }
                 return true;
@@ -1043,7 +1105,7 @@
             });
 
             if (!filtered.length) {
-                tbody.innerHTML = `<tr><td colspan="15" class="py-8 text-center text-slate-400 text-sm">No matching bookings found. 暂无符合条件的预订记录。</td></tr>`;
+                tbody.innerHTML = `<tr><td colspan="16" class="py-8 text-center text-slate-400 text-sm">No matching bookings found. 暂无符合条件的预订记录。</td></tr>`;
                 return;
             }
 
@@ -1060,6 +1122,7 @@
                 const dobAgeDisplay = cleanDOB ? `${cleanDOB}${computedAge ? ` (${computedAge})` : ''}${medicalBadge}` : '-';
 
                 const rawStatus = b["Status"] || '';
+                const formStatus = b["Form Status"] || 'Pending / 待签';
                 const name = b["Full Name"] || '';
                 const gender = b["Gender"] || '';
                 const passport = b["Passport"] || '';
@@ -1082,6 +1145,10 @@
                 else if (rawStatus.toLowerCase().includes('cancel')) badgeClass = "bg-rose-50 text-rose-700 border border-rose-200 px-2.5 py-1 rounded-lg font-semibold";
                 else if (rawStatus.toLowerCase().includes('complet')) badgeClass = "bg-sky-50 text-sky-700 border border-sky-200 px-2.5 py-1 rounded-lg font-semibold";
 
+                let formBadgeClass = "bg-amber-50 text-amber-700 border border-amber-200 px-2 py-1 rounded-lg font-semibold";
+                if (formStatus.toLowerCase().includes('all')) formBadgeClass = "bg-emerald-50 text-emerald-700 border border-emerald-200 px-2 py-1 rounded-lg font-semibold";
+                else if (formStatus.toLowerCase().includes('liability')) formBadgeClass = "bg-sky-50 text-sky-700 border border-sky-200 px-2 py-1 rounded-lg font-semibold";
+
                 const reviewLinkBadge = rawStatus.toLowerCase().includes('complet')
                     ? `<button onclick="copyReviewLink('${name.replace(/'/g, "\\'")}', '${pkg.replace(/'/g, "\\'")}')" class="inline-flex items-center gap-1 bg-amber-50 hover:bg-amber-100 text-amber-700 border border-amber-200 px-2 py-0.5 rounded-lg text-[10px] font-bold">⭐ Review / 评价</button>`
                     : '';
@@ -1101,10 +1168,12 @@
                         <td class="py-3.5 px-3 text-rose-600 font-bold">RM${balance}</td>
                         <td class="py-3.5 px-3 text-slate-500">${paymentMethod}</td>
                         <td class="py-3.5 px-3"><span class="${badgeClass}">${rawStatus}</span></td>
+                        <td class="py-3.5 px-3"><span class="${formBadgeClass}">${formStatus}</span></td>
                         <td class="py-3.5 px-3 text-slate-500 truncate max-w-[150px]" title="${remarks}">${remarks}</td>
                         <td class="py-3.5 px-3 text-center flex items-center justify-center gap-1.5 flex-wrap">
-                            <button onclick="generatePDFVoucher('${name.replace(/'/g, "\\'")}', '${gender}', '${cleanDOB}', '${computedAge}', '${passport}', '${cleanActivityDate}', '${location.replace(/'/g, "\\'")}', '${pkg.replace(/'/g, "\\'")}', '${pax}', '${total}', '${deposit}', '${balance}', '${paymentMethod}', '${rawStatus}', '${remarks.replace(/'/g, "\\'")}')" class="bg-amber-50 hover:bg-amber-100 text-amber-700 border border-amber-200 px-2.5 py-1 rounded-xl text-xs font-bold">📄 Voucher / 凭证</button>
-                            <button onclick="editBooking('${rowIndex}', '${cleanBookingDate}', '${name.replace(/'/g, "\\'")}', '${gender}', '${cleanDOB}', '${passport}', '${pax}', '${cleanActivityDate}', '${location.replace(/'/g, "\\'")}', '${pkg.replace(/'/g, "\\'")}', '${total}', '${deposit}', '${paymentMethod}', '${rawStatus}', '${remarks.replace(/'/g, "\\'")}')" class="bg-sky-50 hover:bg-sky-100 text-sky-700 border border-sky-200 px-2.5 py-1 rounded-xl text-xs font-bold">✏️ Edit / 编辑</button>
+                            <button onclick="sendFormsViaWeChat('${name.replace(/'/g, "\\'")}', '${cleanDOB}', '${cleanActivityDate}', '${pkg.replace(/'/g, "\\'")}')" class="bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 px-2.5 py-1 rounded-xl text-xs font-bold" title="Copy WeChat form message / 复制微信表格文案">💬 WeChat / 表格</button>
+                            <button onclick="generatePDFVoucher('${name.replace(/'/g, "\\'")}', '${gender}', '${cleanDOB}', '${computedAge}', '${passport}', '${cleanActivityDate}', '${location.replace(/'/g, "\\'")}', '${pkg.replace(/'/g, "\\'")}', '${pax}', '${total}', '${deposit}', '${balance}', '${paymentMethod}', '${rawStatus}', '${formStatus.replace(/'/g, "\\'")}', '${remarks.replace(/'/g, "\\'")}')" class="bg-amber-50 hover:bg-amber-100 text-amber-700 border border-amber-200 px-2.5 py-1 rounded-xl text-xs font-bold">📄 Voucher / 凭证</button>
+                            <button onclick="editBooking('${rowIndex}', '${cleanBookingDate}', '${name.replace(/'/g, "\\'")}', '${gender}', '${cleanDOB}', '${passport}', '${pax}', '${cleanActivityDate}', '${location.replace(/'/g, "\\'")}', '${pkg.replace(/'/g, "\\'")}', '${total}', '${deposit}', '${paymentMethod}', '${rawStatus}', '${formStatus.replace(/'/g, "\\'")}', '${remarks.replace(/'/g, "\\'")}')" class="bg-sky-50 hover:bg-sky-100 text-sky-700 border border-sky-200 px-2.5 py-1 rounded-xl text-xs font-bold">✏️ Edit / 编辑</button>
                             <button onclick="deleteBooking('${rowIndex}', '${name.replace(/'/g, "\\'")}')" class="bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 px-2.5 py-1 rounded-xl text-xs font-bold">🗑️ Delete / 删除</button>
                         </td>
                     </tr>
