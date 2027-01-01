@@ -175,6 +175,12 @@
                 </div>
             </div>
 
+            <!-- Package Inclusions Box (Shown automatically when applicable) -->
+            <div id="modalPackageDetails" class="hidden bg-cyan-50/70 border border-cyan-200 rounded-2xl p-3.5 text-[11px] text-slate-700 mb-4">
+                <div class="font-bold text-cyan-900 mb-1.5">📘 Package Schedule & Inclusions / 课程安排与包含内容</div>
+                <div id="modalPackageDetailsBody" class="whitespace-pre-line leading-relaxed"></div>
+            </div>
+
             <div class="bg-sky-50/50 p-3.5 rounded-2xl border border-sky-100 text-xs mb-4 space-y-1.5">
                 <div class="flex justify-between"><span class="text-slate-600">Total Price / 总价:</span> <span id="modalTotal" class="font-bold text-slate-900">-</span></div>
                 <div class="flex justify-between"><span class="text-slate-600">Deposit Paid / 已付定金:</span> <span id="modalDeposit" class="font-bold text-emerald-600">-</span></div>
@@ -471,6 +477,24 @@
         const LIABILITY_FORM_URL = "https://semporna-landing2025.pages.dev/Chinese-Liability-Form-2026.pdf";
         const MEDICAL_FORM_URL = "https://semporna-landing2025.pages.dev/PADI-Medical-Questionnaire-ZH.pdf";
 
+        const DREAMER_OW_DETAILS = [
+            "Schedule / 课程安排:",
+            "• Day 1: Theory lessons / 第1天：理论课程",
+            "• Day 2: Open-water dives (at sea) / 第2天：海上开放水域潜水",
+            "• Day 3: Open-water dives (at sea) / 第3天：海上开放水域潜水",
+            "",
+            "Package Includes / 套餐包含:",
+            "• PADI OWD online training materials / PADI OWD 线上教材",
+            "• PADI OWD certification application fee / PADI OWD 认证申请费",
+            "• Instructor fees / 教练费",
+            "• Classroom facility usage fees / 教室使用费",
+            "• Two-day round-trip boat transfers & island entry fees / 2天往返船艇接送及登岛费",
+            "• Lunch for two days / 2天午餐",
+            "• Scuba equipment rental / 水肺装备租赁",
+            "• Air tank usage / 气瓶使用",
+            "• Hotel pick-up and drop-off / 酒店接送"
+        ].join("\n");
+
         let bookings = [];
         let currentTab = 'All';
         let lastAlertedDOB = '';
@@ -509,7 +533,9 @@
             "Dreamer Island (淘梦岛)": [
                 { name: "Dreamer Island: Day Trip / 上岛日游门票", price: 200.00 },
                 { name: "Dreamer Island: Package A (2 DSD + Drone) / 套餐A(2潜+无人机)", price: 520.00 },
-                { name: "Dreamer Island: Package B (2 DSD + Video) / 套餐B(含剪辑成片)", price: 620.00 }
+                { name: "Dreamer Island: Package B (2 DSD + Video) / 套餐B(含剪辑成片)", price: 620.00 },
+                { name: "Dreamer Island: Open Water (OW) Course (1-on-1) / 开放水域课程(1对1)", price: 1800.00 },
+                { name: "Dreamer Island: Open Water (OW) Course (1-on-2) / 开放水域课程(1对2)", price: 1580.00 }
             ]
         };
 
@@ -819,6 +845,16 @@
             document.getElementById('modalPaymentMethod').innerText = paymentMethod;
             document.getElementById('modalFormStatus').innerText = formStatus || 'Pending / 待签';
             document.getElementById('modalTotal').innerText = `RM${total}`;
+
+            const pkgDetailsBox = document.getElementById('modalPackageDetails');
+            const pkgDetailsBody = document.getElementById('modalPackageDetailsBody');
+            if ((pkg || '').includes('Open Water (OW) Course')) {
+                pkgDetailsBody.innerText = DREAMER_OW_DETAILS;
+                pkgDetailsBox.classList.remove('hidden');
+            } else {
+                pkgDetailsBody.innerText = '';
+                pkgDetailsBox.classList.add('hidden');
+            }
 
             const ageNum = getAgeNumber(dob);
             const modalAgeAlert = document.getElementById('modalAgeAlert');
